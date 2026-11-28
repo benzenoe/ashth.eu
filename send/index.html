@@ -52,7 +52,28 @@ details.howto .sub{font-size:13px;color:#566}
 <div class="err" id="err">That passphrase didn&rsquo;t work &mdash; please try again.</div>
 </div>
 <div id="app" hidden>
-<div class="modes"><button type="button" id="mInv" class="on">Invitation</button><button type="button" id="mFilm">Film — no RSVP yet</button></div>
+<div class="modes"><button type="button" id="mInv" class="on">Invitation</button><button type="button" id="mFilm">Film — no RSVP yet</button><button type="button" id="mRem">Reminder — RSVP'd</button></div>
+<div class="panel" id="remPanel" hidden><b>Reminder message &nbsp;<small>({first} = first name · {you} = "you" or "your party of N" · {calendar} = calendar file · {map} = directions)</small></b>
+<textarea id="tplRem">Dear {first},
+
+A warm reminder: we look forward to welcoming {you} to the ASHTH Luxembourg Launch.
+
+Thursday 3 December, 5–10 PM
+MOB-ART studio, 19a Avenue de la Porte-Neuve, Luxembourg
+Champagne · Wine · Canapés · Live Music
+
+Add it to your calendar: {calendar}
+Directions: {map}
+
+Just in time for the holidays: lab-grown diamond jewellery at exceptional prices, direct from the ASHTH workshop.
+
+Questions, or bringing someone? Just reply here.
+
+See you on the 3rd!
+Kuntal
+ASHTH · Mine. Not Mined.</textarea>
+<div class="note"><b>Who is listed:</b> everyone who has RSVP'd, from both batches: website-form RSVPs from the email and the WhatsApp invitations, plus the yeses typed into the RSVP list by hand (e.g. WhatsApp replies). The team is left out. The list updates from the sheet every 45 s. Each <b>Send reminder</b> button opens WhatsApp with this message for that guest — you review and press send. It is logged in the sheet (Form Responses, column M "Reminder WhatsApp"). Guests with no phone number are shown without a button: they get the email reminders. <b>Send from the ASHTH Luxembourg number (+352 661 860 282).</b></div>
+</div>
 <div class="panel" id="filmPanel" hidden><b>Film message &nbsp;<small>({first} = first name · {film} = their personal film link · {rsvp} = their personal RSVP link)</small></b>
 <textarea id="tplFilm">Dear {first},
 
@@ -111,6 +132,11 @@ var C=null;
 var API='https://script.google.com/macros/s/AKfycbxiHZ6ortMo3PuUnttFQWG_Ush2nDe5kwSBA8b0xhKaihfrpyXwW4O_LcdYmwzamGHi/exec';
 var TOK=null;
 var touched={};var MODE='inv';var rsvp={};var film={};try{film=JSON.parse(localStorage.getItem('ashth-film')||'{}');}catch(e){}
+var R=[];var remDone={};var rsvpsLoaded=false;try{remDone=JSON.parse(localStorage.getItem('ashth-rem')||'{}');}catch(e){}
+var CAL='https://www.ashth.eu/ashth-luxembourg-launch.ics';var MAP='https://maps.google.com/?q=49.6135454,6.1276758';
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+/* First name for the greeting: the first word, or the first word inside brackets when they hold a full name, e.g. 'Mathis Caroline Creche Mom (Caroline Bocklandt)'. */
+function firstName(n){var m=String(n).match(/\(([^)]+)\)\s*$/);var bw=m?m[1].trim().split(/\s+/):[];var src=(bw.length>1&&bw.every(function(w){return /^[A-ZÀ-Þ]/.test(w);})&&!/\b(Mum|Mom|Dad|Father|Mother|Friend|Neighbour)\b/i.test(m[1]))?m[1]:String(n);var w=(src.trim().split(/\s+/)[0]||'').replace(/^[^A-Za-zÀ-ÿ]+|[^A-Za-zÀ-ÿ'-]+$/g,'');return w?w.charAt(0).toUpperCase()+w.slice(1):'Guest';}
 function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0);});}
 async function apiTok(pass){
   var enc=new TextEncoder();
@@ -137,6 +163,29 @@ function syncList(){
     s.onerror=function(){clearTimeout(tm);cleanup();res(null);};
     document.head.appendChild(s);
   });
+}
+function syncRsvps(){
+  return new Promise(function(res){
+    if(!TOK){res(null);return;}
+    var cb='__sr'+(Date.now()%1e7);
+    var s=document.createElement('script');
+    var tm=setTimeout(function(){cleanup();res(null);},15000);
+    function cleanup(){try{delete window[cb];s.remove();}catch(e){}}
+    window[cb]=function(m){clearTimeout(tm);cleanup();res(m);};
+    s.src=API+'?t='+TOK+'&a=rsvps&callback='+cb+'&z='+Date.now();
+    s.onerror=function(){clearTimeout(tm);cleanup();res(null);};
+    document.head.appendChild(s);
+  });
+}
+async function syncRem(){
+  var L=await syncRsvps();
+  if(!Array.isArray(L))return;
+  var now=Date.now();
+  R=L.map(function(r){var g=Number(r.g)||1;return {n:String(r.n||''),f:firstName(r.n||''),p:r.p?'+'+String(r.p).replace(/\D/g,''):'',g:g,w:r.x?0:1,c:g>1?g+' guests':'1 guest',rm:String(r.rm||'')};});
+  R.forEach(function(c){if(!c.p)return;if(touched['rem'+c.p]&&now-touched['rem'+c.p]<90000)return;remDone[c.p]=!!c.rm;});
+  rsvpsLoaded=true;
+  try{localStorage.setItem('ashth-rem',JSON.stringify(remDone));}catch(e){}
+  if(MODE==='rem')render();upd();
 }
 async function syncDown(){
   var m=await syncList();
@@ -171,9 +220,10 @@ async function decrypt(pass){
 }
 var tb=document.getElementById('tb'),tpl=document.getElementById('tpl'),q=document.getElementById('q'),prog=document.getElementById('prog');
 var done={};try{done=JSON.parse(localStorage.getItem('ashth-sent')||'{}');}catch(e){}
-function save(){try{localStorage.setItem('ashth-sent',JSON.stringify(done));localStorage.setItem('ashth-film',JSON.stringify(film));}catch(e){}upd();}
+function save(){try{localStorage.setItem('ashth-sent',JSON.stringify(done));localStorage.setItem('ashth-film',JSON.stringify(film));localStorage.setItem('ashth-rem',JSON.stringify(remDone));}catch(e){}upd();}
 function filmList(){return C.filter(function(c){return done[c.p]&&!rsvp[c.p];});}
 function upd(){
+  if(MODE==='rem'){var P=R.filter(function(c){return c.p;});var ppl=R.reduce(function(a,c){return a+c.g;},0);prog.textContent=rsvpsLoaded?(P.filter(function(c){return remDone[c.p];}).length+' of '+P.length+' reminders sent (RSVP\'d, '+ppl+' people)'):'Loading RSVPs…';return;}
   if(MODE==='film'){var L=filmList();prog.textContent=L.filter(function(c){return film[c.p];}).length+' of '+L.length+' films sent (invited, no RSVP)';return;}
   var n=Object.keys(done).filter(function(k){return done[k];}).length;prog.textContent=n+' of '+C.length+' sent';}
 function msgFor(c){
@@ -187,12 +237,18 @@ function filmMsgFor(c){
   return document.getElementById('tplFilm').value.split('{first}').join(c.f)
     .split('{film}').join('https://www.ashth.eu/film/'+h).split('{rsvp}').join('https://www.ashth.eu/'+h);
 }
+function remMsgFor(c){
+  var you=c.g>1?'your party of '+c.g:'you';
+  return document.getElementById('tplRem').value.split('{first}').join(c.f).split('{you}').join(you)
+    .split('{calendar}').join(CAL).split('{map}').join(MAP);
+}
+function bodyFor(c){return MODE==='rem'?remMsgFor(c):(MODE==='film'?filmMsgFor(c):msgFor(c));}
 function link(c){
-  return 'https://wa.me/'+c.p.replace(/\D/g,'')+'?text='+encodeURIComponent(MODE==='film'?filmMsgFor(c):msgFor(c));
+  return 'https://wa.me/'+c.p.replace(/\D/g,'')+'?text='+encodeURIComponent(bodyFor(c));
 }
 function smsLink(c){
   var ua=navigator.userAgent;
-  var body=MODE==='film'?filmMsgFor(c):msgFor(c);
+  var body=bodyFor(c);
   if(/iPhone|iPad|iPod/.test(ua))return 'sms:+'+digits(c)+'&body='+encodeURIComponent(body);
   if(/Android/.test(ua))return 'sms:+'+digits(c)+'?body='+encodeURIComponent(body);
   /* Mac Messages reads the addresses/body form and opens the chat with the text filled in. */
@@ -206,13 +262,14 @@ function toast(t){
 }
 function render(){
   var f=(q.value||'').toLowerCase();tb.innerHTML='';
-  var F=MODE==='film', D=F?film:done, list=F?filmList():C;
+  var F=MODE==='film', RM=MODE==='rem', D=RM?remDone:(F?film:done), list=RM?R:(F?filmList():C), kind=RM?'rem':(F?'film':'');
   list.forEach(function(c,i){
     if(f&&c.n.toLowerCase().indexOf(f)<0&&c.p.indexOf(f)<0)return;
+    if(RM&&!c.p){var tr0=document.createElement('tr');tr0.innerHTML='<td>'+(i+1)+'</td><td class="nm">'+esc(c.n)+' <span class="cc">'+esc(c.c)+'</span></td><td>—</td><td class="cc">No phone number: email reminders only</td><td></td>';tb.appendChild(tr0);return;}
     var tr=document.createElement('tr');if(D[c.p])tr.className='sent';
     var noWa=(c.w===0);
-    var label=noWa?(F?'Send film in Messages':'Open in Messages'):(F?'Send film on WhatsApp':'Open in WhatsApp');
-    tr.innerHTML='<td>'+(i+1)+'</td><td class="nm">'+c.n+' <span class="cc">'+c.c+'</span></td><td>'+c.p+'</td>'+
+    var label=noWa?(RM?'Send reminder in Messages':(F?'Send film in Messages':'Open in Messages')):(RM?'Send reminder on WhatsApp':(F?'Send film on WhatsApp':'Open in WhatsApp'));
+    tr.innerHTML='<td>'+(i+1)+'</td><td class="nm">'+(RM?esc(c.n):c.n)+' <span class="cc">'+(RM?esc(c.c):c.c)+'</span></td><td>'+c.p+'</td>'+
       '<td><a class="'+(noWa?'sm':'wa')+'"'+(noWa?'':' target="_blank"')+' rel="noopener" href="#">'+label+'</a></td>'+
       '<td><label class="done"><input type="checkbox" '+(D[c.p]?'checked':'')+'></label></td>';
     var a=tr.querySelector('a');
@@ -221,23 +278,24 @@ function render(){
       if(noWa){
         /* Copy first, then open Messages: the copy fails once Messages takes focus. */
         e.preventDefault();
-        var href=a.href, txt=F?filmMsgFor(c):msgFor(c);
+        var href=a.href, txt=bodyFor(c);
         var go=function(){window.location.href=href;};
         var p0=null;try{p0=navigator.clipboard.writeText(txt);}catch(e2){}
         (p0&&p0.then?p0:Promise.resolve()).then(go,go);
         toast('Opening Messages with the message filled in — if the box is empty, paste with ⌘V (it is copied) and send');
       }
-      D[c.p]=true;tr.className='sent';tr.querySelector('input').checked=true;save();pushSet(c,true,F?'film':'');
+      D[c.p]=true;tr.className='sent';tr.querySelector('input').checked=true;save();pushSet(c,true,kind);
     });
-    tr.querySelector('input').addEventListener('change',function(e){D[c.p]=e.target.checked;tr.className=e.target.checked?'sent':'';save();pushSet(c,e.target.checked,F?'film':'');});
+    tr.querySelector('input').addEventListener('change',function(e){D[c.p]=e.target.checked;tr.className=e.target.checked?'sent':'';save();pushSet(c,e.target.checked,kind);});
     tb.appendChild(tr);
   });
   if(F&&!list.length){tb.innerHTML='<tr><td colspan="5">Loading RSVPs from the sheet… (or everyone invited has already RSVP\'d)</td></tr>';}
+  if(RM&&!list.length){tb.innerHTML='<tr><td colspan="5">Loading RSVPs from the sheet…</td></tr>';}
 }
 function setMode(m){
-  MODE=m;try{localStorage.setItem('ashth-mode',m);history.replaceState(null,'',m==='film'?'#film':'#invite');}catch(e){}
-  document.getElementById('mInv').className=m==='inv'?'on':'';document.getElementById('mFilm').className=m==='film'?'on':'';
-  document.getElementById('invPanel').hidden=m!=='inv';document.getElementById('filmPanel').hidden=m!=='film';
+  MODE=m;try{localStorage.setItem('ashth-mode',m);history.replaceState(null,'',m==='film'?'#film':(m==='rem'?'#reminder':'#invite'));}catch(e){}
+  document.getElementById('mInv').className=m==='inv'?'on':'';document.getElementById('mFilm').className=m==='film'?'on':'';document.getElementById('mRem').className=m==='rem'?'on':'';
+  document.getElementById('invPanel').hidden=m!=='inv';document.getElementById('filmPanel').hidden=m!=='film';document.getElementById('remPanel').hidden=m!=='rem';
   render();upd();
 }
 function boot(contacts,pass){
@@ -247,13 +305,16 @@ function boot(contacts,pass){
   q.addEventListener('input',render);
   document.getElementById('mInv').addEventListener('click',function(){setMode('inv');});
   document.getElementById('mFilm').addEventListener('click',function(){setMode('film');});
+  document.getElementById('mRem').addEventListener('click',function(){setMode('rem');});
+  document.getElementById('tplRem').addEventListener('input',function(){});
   document.getElementById('tplFilm').addEventListener('input',function(){});
   var m0='inv';try{m0=localStorage.getItem('ashth-mode')||'inv';}catch(e){}
-  /* Direct links: ashth.eu/send/#film opens the film list, ashth.eu/send/#invite the invitations. */
-  if(/^#film/i.test(location.hash))m0='film';else if(/^#invit/i.test(location.hash))m0='inv';
+  /* Direct links: ashth.eu/send/#film opens the film list, #reminder the RSVP reminders, #invite the invitations. */
+  if(/^#film/i.test(location.hash))m0='film';else if(/^#remind/i.test(location.hash))m0='rem';else if(/^#invit/i.test(location.hash))m0='inv';
+  if(['inv','film','rem'].indexOf(m0)<0)m0='inv';
   setMode(m0);
-  window.addEventListener('hashchange',function(){if(/^#film/i.test(location.hash))setMode('film');else if(/^#invit/i.test(location.hash))setMode('inv');});
-  apiTok(pass).then(function(t){TOK=t;syncDown();setInterval(syncDown,45000);});
+  window.addEventListener('hashchange',function(){if(/^#film/i.test(location.hash))setMode('film');else if(/^#remind/i.test(location.hash))setMode('rem');else if(/^#invit/i.test(location.hash))setMode('inv');});
+  apiTok(pass).then(function(t){TOK=t;syncDown();syncRem();setInterval(syncDown,45000);setInterval(syncRem,45000);});
 }
 async function tryUnlock(pass,remember){
   try{
