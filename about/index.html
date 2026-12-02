@@ -172,15 +172,15 @@ a{color:var(--forest-2)}
 .player .play:hover{background:rgba(27,36,25,.8);transform:translate(-50%,-60%) scale(1.04)}
 .player .play svg{width:34%;height:34%;margin-left:6%}
 .player.playing .play{display:none}
-.player .nav{position:absolute;z-index:3;top:calc(50% - 9px);transform:translateY(-50%);width:clamp(42px,4.6vw,54px);height:clamp(42px,4.6vw,54px);padding:0;border-radius:50%;border:1px solid var(--champagne);background:rgba(27,36,25,.55);color:var(--champagne);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,opacity .2s}
-.player .nav.prev{left:14px}
-.player .nav.next{right:32px}
-.player .nav:hover{background:rgba(27,36,25,.85)}
-.player .nav:focus-visible{outline:2px solid var(--champagne);outline-offset:3px}
-.player .nav svg{width:44%;height:44%}
-.player .nav[hidden]{display:none}
-.player.playing .nav{opacity:.6}
-.player:hover .nav,.player .nav:focus-visible{opacity:1}
+.player .ep-arrow{position:absolute;z-index:3;top:calc(50% - 9px);transform:translateY(-50%);width:clamp(42px,4.6vw,54px);height:clamp(42px,4.6vw,54px);padding:0;border-radius:50%;border:1px solid var(--champagne);background:rgba(27,36,25,.62);color:var(--champagne);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,opacity .2s;min-height:0;gap:0}
+.player .ep-arrow.prev{left:14px}
+.player .ep-arrow.next{right:32px}
+.player .ep-arrow:hover{background:rgba(27,36,25,.85)}
+.player .ep-arrow:focus-visible{outline:2px solid var(--champagne);outline-offset:3px}
+.player .ep-arrow svg{width:44%;height:44%}
+.player .ep-arrow[hidden]{display:none}
+.player.playing .ep-arrow{opacity:.6}
+.player:hover .ep-arrow,.player .ep-arrow:focus-visible{opacity:1}
 .film .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;max-width:980px;margin:14px auto 0;font-size:var(--fs-small);color:#7D8A7A}
 .film .meta b{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--forest-2);font-size:var(--fs-body)}
 .episodes{list-style:none;margin:0 auto clamp(28px,3.5vw,44px);padding:0;max-width:980px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
@@ -506,11 +506,11 @@ a{color:var(--forest-2)}
         <button class="play" type="button" id="playBtn" aria-label="Play episode 1: Mine. Not Mined.">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
         </button>
-        <button class="nav prev" type="button" id="prevEp" aria-label="Previous episode" title="Previous episode" hidden>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg>
+        <button class="ep-arrow prev" type="button" id="prevEp" aria-label="Previous episode" title="Previous episode" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg>
         </button>
-        <button class="nav next" type="button" id="nextEp" aria-label="Next episode" title="Next episode">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg>
+        <button class="ep-arrow next" type="button" id="nextEp" aria-label="Next episode" title="Next episode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg>
         </button>
       </div>
       <div class="meta" aria-live="polite">
