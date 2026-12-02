@@ -817,7 +817,8 @@ a{color:var(--forest-2)}
     }
   }
   for(var e=0;e<eps.length;e++){eps[e].addEventListener('click',function(){pick(this,true);});}
-  var m=location.hash.match(/^#episode-([1-4])$/);if(m){pick(document.getElementById('episode-'+m[1]),false);var fs=document.getElementById('film');if(fs)fs.scrollIntoView();}
+  var m=location.hash.match(/^#episode-([1-4])$/);
+  if(m){pick(document.getElementById('episode-'+m[1]),false);window.addEventListener('load',function(){setTimeout(function(){if(pl)pl.scrollIntoView({block:'center'});},60);});}
   var f=document.getElementById('newsletter');
   if(f){f.addEventListener('submit',function(e){e.preventDefault();var i=document.getElementById('newsletter-email');if(i&&i.value){i.value='';i.placeholder='Thank you. You are on the list.';}});}
 })();
