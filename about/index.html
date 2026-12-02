@@ -172,9 +172,18 @@ a{color:var(--forest-2)}
 .player .play:hover{background:rgba(27,36,25,.8);transform:translate(-50%,-60%) scale(1.04)}
 .player .play svg{width:34%;height:34%;margin-left:6%}
 .player.playing .play{display:none}
+.player .nav{position:absolute;z-index:3;top:calc(50% - 9px);transform:translateY(-50%);width:clamp(42px,4.6vw,54px);height:clamp(42px,4.6vw,54px);padding:0;border-radius:50%;border:1px solid var(--champagne);background:rgba(27,36,25,.55);color:var(--champagne);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,opacity .2s}
+.player .nav.prev{left:14px}
+.player .nav.next{right:32px}
+.player .nav:hover{background:rgba(27,36,25,.85)}
+.player .nav:focus-visible{outline:2px solid var(--champagne);outline-offset:3px}
+.player .nav svg{width:44%;height:44%}
+.player .nav[hidden]{display:none}
+.player.playing .nav{opacity:.6}
+.player:hover .nav,.player .nav:focus-visible{opacity:1}
 .film .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;max-width:980px;margin:14px auto 0;font-size:var(--fs-small);color:#7D8A7A}
 .film .meta b{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--forest-2);font-size:var(--fs-body)}
-.episodes{list-style:none;margin:clamp(32px,4vw,52px) auto 0;padding:0;max-width:980px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.episodes{list-style:none;margin:0 auto clamp(28px,3.5vw,44px);padding:0;max-width:980px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
 .episodes li{min-width:0}
 .ep{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;margin:0;padding:0;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
 .ep-img{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--forest);margin-bottom:10px;outline:1px solid transparent;outline-offset:3px;transition:outline-color .25s}
@@ -456,18 +465,6 @@ a{color:var(--forest-2)}
         </div>
         <p>Four short films for the European launch, each with one ASHTH piece. The same diamond, with a different origin, worn where it belongs: in the middle of an ordinary, beautiful day.</p>
       </div>
-      <div class="player" id="player">
-        <video id="adVideo" controls playsinline preload="metadata" poster="video/ep1-mine-not-mined-poster.jpg?v=2" width="1280" height="720" aria-label="Episode 1: Mine. Not Mined." src="video/ep1-mine-not-mined.mp4?v=2">
-          Your browser does not support embedded video. <a href="video/ep1-mine-not-mined.mp4?v=2">Download the film</a> instead.
-        </video>
-        <button class="play" type="button" id="playBtn" aria-label="Play episode 1: Mine. Not Mined.">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
-        </button>
-      </div>
-      <div class="meta" aria-live="polite">
-        <b id="filmNow">Episode 1 · Mine. Not Mined.</b>
-        <span id="filmInfo">00:40 · The earrings · ashth.eu</span>
-      </div>
       <ol class="episodes" aria-label="Episodes">
         <li>
           <button type="button" class="ep" id="episode-1" aria-current="true" data-n="1" data-title="Mine. Not Mined." data-src="video/ep1-mine-not-mined.mp4?v=2" data-poster="video/ep1-mine-not-mined-poster.jpg?v=2" data-info="00:40 · The earrings · ashth.eu">
@@ -502,6 +499,24 @@ a{color:var(--forest-2)}
           </button>
         </li>
       </ol>
+      <div class="player" id="player">
+        <video id="adVideo" controls playsinline preload="metadata" poster="video/ep1-mine-not-mined-poster.jpg?v=2" width="1280" height="720" aria-label="Episode 1: Mine. Not Mined." src="video/ep1-mine-not-mined.mp4?v=2">
+          Your browser does not support embedded video. <a href="video/ep1-mine-not-mined.mp4?v=2">Download the film</a> instead.
+        </video>
+        <button class="play" type="button" id="playBtn" aria-label="Play episode 1: Mine. Not Mined.">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+        </button>
+        <button class="nav prev" type="button" id="prevEp" aria-label="Previous episode" title="Previous episode" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg>
+        </button>
+        <button class="nav next" type="button" id="nextEp" aria-label="Next episode" title="Next episode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg>
+        </button>
+      </div>
+      <div class="meta" aria-live="polite">
+        <b id="filmNow">Episode 1 · Mine. Not Mined.</b>
+        <span id="filmInfo">00:40 · The earrings · ashth.eu</span>
+      </div>
     </div>
   </section>
 
@@ -799,6 +814,13 @@ a{color:var(--forest-2)}
   if(v&&pb&&pl){pb.addEventListener('click',function(){v.play();});v.addEventListener('play',function(){pl.classList.add('playing');});v.addEventListener('pause',function(){if(v.currentTime<v.duration){pl.classList.add('playing');}});v.addEventListener('ended',function(){pl.classList.remove('playing');});}
   /* Film series: a card loads its episode into the player above (and plays it); #episode-N in the URL preselects one. */
   var eps=document.querySelectorAll('.episodes .ep'),now=document.getElementById('filmNow'),info=document.getElementById('filmInfo');
+  /* Arrows on the player step to the previous / next episode (hidden at either end). */
+  var prevB=document.getElementById('prevEp'),nextB=document.getElementById('nextEp');
+  function cur(){for(var i=0;i<eps.length;i++){if(eps[i].getAttribute('aria-current')==='true')return i;}return 0;}
+  function navState(){var i=cur();
+    if(prevB){prevB.hidden=i<=0;if(i>0){var a='Previous: episode '+eps[i-1].getAttribute('data-n')+', '+eps[i-1].getAttribute('data-title');prevB.setAttribute('aria-label',a);prevB.title=a;}}
+    if(nextB){nextB.hidden=i>=eps.length-1;if(i<eps.length-1){var b='Next: episode '+eps[i+1].getAttribute('data-n')+', '+eps[i+1].getAttribute('data-title');nextB.setAttribute('aria-label',b);nextB.title=b;}}
+  }
   function pick(b,play){
     if(!v||!b)return;
     var label='Episode '+b.getAttribute('data-n')+': '+b.getAttribute('data-title');
@@ -811,12 +833,16 @@ a{color:var(--forest-2)}
     v.setAttribute('aria-label',label);if(pb)pb.setAttribute('aria-label','Play '+label.replace('Episode','episode'));
     if(now)now.textContent='Episode '+b.getAttribute('data-n')+' · '+b.getAttribute('data-title');
     if(info)info.textContent=b.getAttribute('data-info');
+    navState();
     if(play){
       var r=pl.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight){pl.scrollIntoView({behavior:'smooth',block:'center'});}
       var p=v.play();if(p&&p.catch)p.catch(function(){});
     }
   }
   for(var e=0;e<eps.length;e++){eps[e].addEventListener('click',function(){pick(this,true);});}
+  if(prevB){prevB.addEventListener('click',function(){var i=cur();if(i>0)pick(eps[i-1],true);});}
+  if(nextB){nextB.addEventListener('click',function(){var i=cur();if(i<eps.length-1)pick(eps[i+1],true);});}
+  navState();
   var m=location.hash.match(/^#episode-([1-4])$/);
   if(m){pick(document.getElementById('episode-'+m[1]),false);window.addEventListener('load',function(){setTimeout(function(){if(pl)pl.scrollIntoView({block:'center'});},60);});}
   var f=document.getElementById('newsletter');
