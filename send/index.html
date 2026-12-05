@@ -228,7 +228,7 @@ function upd(){
   var n=Object.keys(done).filter(function(k){return done[k];}).length;prog.textContent=n+' of '+C.length+' sent';}
 function msgFor(c){
   var msg=tpl.value.split('{first}').join(c.f);
-  var personal='https://www.ashth.eu/#i='+digits(c)+'&n='+encodeURIComponent(c.f).replace(/%20/g,'+');
+  var personal='https://www.ashth.eu/invitation/#i='+digits(c)+'&n='+encodeURIComponent(c.f).replace(/%20/g,'+');
   return msg.split('https://www.ashth.eu/').join(personal);
 }
 function firstParam(c){return encodeURIComponent(c.f).replace(/%20/g,'+');}
