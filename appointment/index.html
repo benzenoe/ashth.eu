@@ -3,162 +3,635 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Book a private appointment · ASHTH Europe · Luxembourg</title>
-<meta name="description" content="See and try on ASHTH laboratory-grown diamond jewellery in Luxembourg, in a private appointment with Kuntal, Head of European Operations.">
+<meta name="robots" content="noindex, nofollow">
+<title>Book A Private Appointment | ASHTH Europe · Luxembourg</title>
+<meta name="description" content="Book a private appointment with Kuntal in Luxembourg: see the ASHTH collection of laboratory-grown diamond jewellery, try the pieces on and talk them through. every day, 7:30 to 21:30.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.ashth.eu/appointment/">
 <meta property="og:title" content="Book a private appointment · ASHTH Europe">
-<meta property="og:description" content="See and try on the ASHTH collection in Luxembourg, in a private appointment with Kuntal.">
-<meta property="og:image" content="https://www.ashth.eu/about/img/hero.jpg">
+<meta property="og:description" content="See and try on the ASHTH collection in Luxembourg, in a private appointment with Kuntal. Choose a day and time online.">
+<meta property="og:image" content="https://www.ashth.eu/img/home/og-home.jpg">
 <link rel="canonical" href="https://www.ashth.eu/appointment/">
 <link rel="icon" href="../img/ashth-mark-forest.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap">
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500&display=swap">
 <style>
-:root{--forest:#1f2d25;--ink:#2d3b2a;--cream:#f6f1e5;--gold:#a8894a;--teal:#2b6166;--muted:#5f6a59;--line:#d9cfb8;--wa:#1f7a4d}
+/* ─────────────────────────────────────────────────────────────────────────
+   ASHTH Europe — Book a private appointment
+   Live availability from the booking backend (Apps Script web app on the
+   launch-RSVP project; source: ashth repo deliverables/apps-script/Appointments.gs).
+   Shared header, footer and tokens are copied from the home page.
+   ───────────────────────────────────────────────────────────────────────── */
+:root{
+  --forest:#2D3B2A;        /* deep ground — Brand Book monochrome 1 */
+  --forest-2:#2D3B2A;      /* brand monochrome 1 */
+  --moss:#44593F;          /* hairlines on dark */
+  --sage:#C0D0BC;          /* brand primary */
+  --sage-2:#E2E9E1;        /* brand monochrome 8 */
+  --mist:#F4F6F1;          /* off-white ground */
+  --champagne:#DFCCB6;     /* brand accent (sand) */
+  --champagne-2:#EADFCF;
+  --teal:#2B6166;          /* ashth.com header/footer */
+  --bronze:#7A603F;        /* accents on sage grounds */
+  --ink:#2D3B2A;
+  --body:#4A5747;
+  --on-dark:#C9D3C5;
+  --on-dark-muted:#9DAA98;
+  --line:#CFD9CC;
+  --white:#FFFFFF;
+
+  --serif:"Lora",Georgia,"Times New Roman",serif;
+  --sans:"Jost","Helvetica Neue",Arial,sans-serif;
+
+  --gutter:clamp(20px,5vw,80px);
+  --content:1240px;
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;--s8:128px;
+  --section:clamp(64px,8vw,120px);
+
+  --fs-eyebrow:clamp(11px,.72vw,12px);
+  --fs-small:clamp(14px,.85vw,15px);
+  --fs-body:clamp(16px,1.02vw,17px);
+  --fs-lede:clamp(19px,1.35vw,22px);
+  --fs-h3:clamp(22px,1.6vw,26px);
+  --fs-h2:clamp(32px,3.2vw,48px);
+  --fs-h1:clamp(40px,5.2vw,84px);
+  --fs-statement:clamp(48px,8vw,120px);
+}
 *{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--forest);color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:560px;margin:0 auto}
-.hero{display:block;position:relative}
-.hero img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
-.card{background:var(--cream);padding:26px 20px 30px}
-.brand{display:block;height:28px;margin:0 auto 14px}
-h1{margin:0;text-align:center;font-family:'Bodoni Moda',Georgia,serif;font-size:28px;line-height:1.15;font-weight:600}
-.lead{margin:10px 0 18px;text-align:center;font-size:20px;line-height:1.35}
-.host{display:flex;align-items:center;gap:14px;margin:0 0 20px;padding:14px;border:1px solid var(--line);background:#fbf8f1}
-.host img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
-.host p{margin:0;font-size:18px;line-height:1.3}
-.host small{display:block;font-family:'Jost',Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.06em;color:var(--muted);margin-top:2px}
-form{margin:0}
-label{display:block;margin:0 0 4px;font-family:'Jost',Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-input,select,textarea{width:100%;margin:0 0 12px;padding:12px;font-family:'Jost',Helvetica,Arial,sans-serif;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:2px}
-textarea{min-height:84px;resize:vertical}
-input.bad,select.bad{border-color:#a33}
-.row{display:flex;gap:10px}.row>div{flex:1;min-width:0}
-.btn{display:block;width:100%;padding:16px;margin:0 0 10px;font-family:'Jost',Helvetica,Arial,sans-serif;font-size:15px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-align:center;text-decoration:none;color:#fff;background:var(--wa);border:0;border-radius:2px;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
-.err{margin:0 0 10px;color:#a33;font-family:'Jost',Helvetica,Arial,sans-serif;font-size:14px}
-.note{margin:4px 0 0;font-family:'Jost',Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;color:var(--muted);text-align:center}
-.done{display:none;margin-top:6px;text-align:center}
-.done.show{display:block}
-.done h2{margin:0 0 6px;font-family:'Bodoni Moda',Georgia,serif;font-size:24px;font-weight:600}
-.done p{margin:0 0 14px;font-size:19px;line-height:1.35}
-.small{font-family:'Jost',Helvetica,Arial,sans-serif;font-size:13px;color:var(--muted)}
-.small a{color:var(--teal)}
-.direct{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);text-align:center}
-.direct p{margin:0 0 6px;font-size:18px}
-footer{padding:18px 16px 30px;text-align:center;color:#c9b079;font-family:'Jost',Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
-footer a{color:#c9b079}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--mist);color:var(--body);font-family:var(--sans);font-size:var(--fs-body);line-height:1.7;font-weight:400}
+img{max-width:100%;display:block}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:400;color:var(--ink);text-wrap:balance}
+h2{font-size:var(--fs-h2);line-height:1.12;letter-spacing:-.01em}
+h3{font-size:var(--fs-h3);line-height:1.25}
+p{margin:0}
+a{color:var(--forest-2)}
+:focus-visible{outline:2px solid var(--champagne);outline-offset:3px}
+.wrap{max-width:var(--content);margin-inline:auto;padding-inline:var(--gutter)}
+.section{padding-block:var(--section);scroll-margin-top:110px}
+#appointment,#cut,#team,#story,#facets,#film{scroll-margin-top:110px}
+.eyebrow{font-size:var(--fs-eyebrow);font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:#7A603F}
+.on-sage .eyebrow{color:var(--bronze)}
+.lede{font-family:var(--serif);font-size:var(--fs-lede);line-height:1.55;color:var(--forest-2)}
+.measure{max-width:38em}
+.head-l{display:flex;flex-direction:column;gap:16px;flex:1 1 380px;min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;transition:background .25s ease,color .25s ease,border-color .25s ease,transform .25s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-champagne{background:var(--champagne);color:var(--forest);border-color:var(--champagne)}
+.btn-champagne:hover{background:var(--champagne-2);border-color:var(--champagne-2)}
+.btn-outline-light{border-color:var(--champagne);color:var(--white)}
+.btn-outline-light:hover{background:var(--champagne);color:var(--forest)}
+.btn-outline-dark{border-color:var(--forest-2);color:var(--forest-2)}
+.btn-outline-dark:hover{background:var(--forest-2);color:var(--white)}
+.on-sage{background:var(--sage);color:var(--body)}
+.on-sage h2,.on-sage h3{color:var(--ink)}
+.on-sage p{color:var(--body)}
+.on-sage .btn-champagne{background:var(--forest-2);border-color:var(--forest-2);color:var(--mist)}
+.on-sage .btn-champagne:hover{background:#1F2A1D;border-color:#1F2A1D}
+.hairline{border-top:1px solid var(--line)}
+.on-sage .hairline{border-top-color:#8EAA87}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ── Shared header, matched to ashth.com/eu (dark teal masthead) ── */
+.topbar{background:var(--teal);color:var(--white);text-align:center;font-size:14px;line-height:1.4;padding:10px var(--gutter);border-bottom:1px solid rgba(255,255,255,.16)}
+.header{position:sticky;top:0;z-index:50;background:var(--teal);border-bottom:1px solid rgba(0,0,0,.12)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;min-height:84px;padding-inline:var(--gutter)}
+.brand{display:flex;align-items:center;gap:16px;text-decoration:none;flex:0 0 auto}
+.brand img{height:44px;width:auto}
+.brand .divider{width:1px;height:28px;background:rgba(255,255,255,.35)}
+.brand .region{font-size:11px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.menu{display:flex;align-items:center;gap:clamp(16px,1.8vw,30px);font-size:15px;font-weight:500;letter-spacing:.015em}
+.menu a{color:var(--white);text-decoration:none;padding-block:8px;border-bottom:1px solid transparent;white-space:nowrap}
+.menu a:hover,.menu a[aria-current]{border-bottom-color:var(--white)}
+.menu .cta{border:1px solid var(--white);padding:10px 18px;letter-spacing:.1em}
+.menu .cta:hover{background:var(--white);color:var(--teal);border-bottom-color:transparent}
+.tools{display:flex;align-items:center;gap:18px;font-size:13px;color:var(--white)}
+.tools a{display:inline-flex;align-items:center;gap:6px;color:var(--white);text-decoration:none;min-height:40px}
+.tools svg{width:18px;height:18px}
+.menu-toggle{display:none;background:none;border:1px solid rgba(255,255,255,.4);width:44px;height:44px;align-items:center;justify-content:center;cursor:pointer;color:var(--white)}
+@media (max-width:1320px){
+  .menu{display:none}
+  .menu-toggle{display:inline-flex}
+  .header.open .menu{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px var(--gutter) 22px;border-top:1px solid rgba(255,255,255,.2)}
+  .header.open .menu .cta{margin-top:10px}
+  .tools .label{display:none}
+}
+
+/* ── Shared ashth.com footer ───────────────────────────────────────────── */
+.footer{background:var(--teal);color:var(--white)}
+.footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:36px clamp(24px,3vw,64px);padding-block:clamp(40px,4vw,64px) clamp(28px,3vw,44px)}
+.footer h3{color:var(--white);font-family:var(--serif);font-weight:400;font-size:20px;margin-bottom:14px}
+.footer a{color:var(--white);text-decoration:none;font-size:15px}
+.footer a:hover{text-decoration:underline}
+.footer .links{display:flex;flex-direction:column;gap:10px}
+.footer .about img{height:56px;width:auto;margin-bottom:14px}
+.footer .about p{font-size:15px;line-height:1.6;max-width:24em;color:var(--white)}
+.footer .office{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.3)}
+.footer .office b{font-family:var(--serif);font-weight:500;font-size:17px}
+.footer .office-phone{margin-top:8px}
+.newsletter{display:flex;align-items:center;background:var(--white);max-width:360px}
+.newsletter input{flex:1 1 auto;min-width:0;border:0;background:transparent;font:inherit;font-size:15px;padding:12px 14px;color:#222}
+.newsletter button{flex:0 0 auto;width:44px;height:44px;border:0;background:transparent;color:var(--teal);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.social{display:flex;gap:14px;margin-top:18px}
+.social a{display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.4)}
+.social svg{width:18px;height:18px}
+.footer .legal{border-top:1px solid rgba(255,255,255,.3)}
+.footer .legal .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 32px;padding-block:14px;font-size:13px;line-height:1.6}
+.floating{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:12px;z-index:60}
+.floating a{width:48px;height:48px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--white);box-shadow:0 6px 18px rgba(0,0,0,.18);text-decoration:none}
+.floating .cal{background:var(--teal)}
+.floating .wa{background:#25D366}
+.floating svg{width:22px;height:22px}
+
+/* ── Booking ──────────────────────────────────────────────────────────── */
+.book{padding-block:clamp(40px,5vw,88px) var(--section);scroll-margin-top:100px}
+.book .grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);grid-template-areas:"top booker" "more booker";grid-template-rows:auto 1fr;column-gap:clamp(32px,5vw,80px);row-gap:28px;align-items:start}
+.intro{grid-area:top;display:flex;flex-direction:column;gap:20px}
+.more{grid-area:more;display:flex;flex-direction:column;gap:20px}
+.booker{grid-area:booker}
+.intro h1{font-size:clamp(36px,3.8vw,58px);line-height:1.08;letter-spacing:-.01em}
+.host{display:flex;align-items:center;gap:16px;padding-block:6px}
+.host img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 18%;flex:none}
+.host b{display:block;font-family:var(--serif);font-weight:500;font-size:20px;color:var(--ink);line-height:1.3}
+.host span{font-size:var(--fs-small);color:var(--body)}
+.facts{list-style:none;margin:0;padding:18px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.facts li{display:flex;gap:12px;align-items:flex-start;font-size:var(--fs-small);line-height:1.55}
+.facts svg{width:20px;height:20px;flex:none;margin-top:1px;color:var(--bronze)}
+.direct{font-size:var(--fs-small)}
+.direct a{color:var(--teal)}
+
+.booker{background:var(--white);border:1px solid var(--line);box-shadow:0 24px 60px rgba(45,59,42,.08);padding:clamp(22px,3vw,40px)}
+.step{display:flex;align-items:baseline;gap:12px;margin:0 0 16px;font-family:var(--serif);font-size:22px;color:var(--ink);font-weight:400}
+.step i{font-style:normal;font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.2em;color:var(--bronze)}
+.block{padding-block:26px;border-top:1px solid var(--line)}
+.block:first-of-type{padding-top:0;border-top:0}
+.notice{margin:0 0 18px;padding:12px 14px;background:var(--sage-2);font-size:var(--fs-small);line-height:1.55;color:var(--ink)}
+
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-head b{font-family:var(--serif);font-weight:500;font-size:19px;color:var(--ink)}
+.cal-head button{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;background:none;border:1px solid var(--line);color:var(--ink);cursor:pointer}
+.cal-head button:disabled{opacity:.3;cursor:default}
+.cal-head svg{width:16px;height:16px}
+.dow,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dow span{text-align:center;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark-muted);padding-bottom:4px}
+.days button{height:clamp(40px,4.4vw,50px);display:flex;align-items:center;justify-content:center;font:inherit;font-size:16px;border:1px solid transparent;background:var(--sage-2);color:var(--ink);cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.days button:hover{border-color:var(--teal)}
+.days button:disabled{background:none;color:#B6BFB2;cursor:default;border-color:transparent}
+.days button[aria-pressed="true"]{background:var(--teal);color:var(--white)}
+.days .pad{visibility:hidden}
+.legend{margin-top:12px;font-size:13px;color:var(--body)}
+
+.slots{display:grid;gap:18px}
+.slotgroup p{margin:0 0 8px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--on-dark-muted)}
+.slotgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.slots button{min-height:46px;font:inherit;font-size:16px;font-weight:500;letter-spacing:.04em;background:var(--white);color:var(--ink);border:1px solid var(--line);cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.slots button:hover{border-color:var(--teal)}
+.slots button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--white)}
+.hint{font-size:var(--fs-small);color:var(--body)}
+
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.fields .full{grid-column:1/-1}
+.field label,.place legend{display:block;margin:0 0 6px;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--body)}
+.field input,.field select,.field textarea{width:100%;padding:13px 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--mist);border:1px solid var(--line);border-radius:0}
+.field textarea{min-height:92px;resize:vertical;line-height:1.5}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--teal);background:var(--white)}
+.field .bad{border-color:#A33A2B}
+.place{grid-column:1/-1;margin:0;padding:0;border:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.place legend{grid-column:1/-1;margin-bottom:6px}
+.place label{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);background:var(--mist);cursor:pointer;font-size:var(--fs-small);line-height:1.45;color:var(--body)}
+.place label b{display:block;font-weight:500;color:var(--ink);font-size:15px;margin-bottom:2px}
+.place input{margin:3px 0 0;accent-color:var(--teal);flex:none}
+.place label:has(input:checked){border-color:var(--teal);background:var(--white)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;border-top:1px solid var(--line)}
+.summary .chosen{font-family:var(--serif);font-size:19px;color:var(--ink);line-height:1.35}
+.summary .chosen small{display:block;font-family:var(--sans);font-size:13px;color:var(--body)}
+.btn-book{background:var(--forest-2);color:var(--white);border-color:var(--forest-2);cursor:pointer;min-width:240px}
+.btn-book:hover{background:#1F2A1D}
+.btn-book[disabled]{opacity:.6;cursor:progress;transform:none}
+.err{margin:14px 0 0;color:#A33A2B;font-size:var(--fs-small)}
+.fallback{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn-wa{background:#1F7A4D;color:var(--white);border-color:#1F7A4D}
+.privacy{margin-top:14px;font-size:13px;color:var(--body)}
+
+.done{text-align:left}
+.done:focus{outline:none}
+.done .tick{width:56px;height:56px;border-radius:50%;background:var(--sage-2);color:var(--teal);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.done .tick svg{width:28px;height:28px}
+.done h2{font-size:clamp(28px,2.6vw,38px);margin-bottom:14px}
+.done .when{font-family:var(--serif);font-size:22px;color:var(--ink);line-height:1.35}
+.done dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:18px 0;font-size:var(--fs-small)}
+.done dt{font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze);padding-top:3px}
+.done dd{margin:0;color:var(--ink)}
+.done .actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 14px}
+.done .small{font-size:13px;color:var(--body)}
+.done .small a{color:var(--teal)}
+[hidden]{display:none!important}
+
+@media (max-width:960px){
+  .book .grid{grid-template-columns:1fr;grid-template-areas:"top" "booker" "more";grid-template-rows:auto}
+}
+@media (max-width:560px){
+  .brand .divider,.brand .region{display:none}
+  .brand img{height:38px}
+  .tools{gap:12px}
+  .fields,.place{grid-template-columns:1fr}
+  .summary .btn{width:100%}
+  .days{gap:4px}.dow{gap:4px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+
 </style>
 </head>
 <body>
-<div class="wrap">
-  <a class="hero" href="../about/"><img src="../about/img/hero.jpg" alt="ASHTH diamond rings stacked on a stone" width="1920" height="1280"></a>
-  <div class="card">
-    <img class="brand" src="../img/ashth-wordmark-forest.png" alt="ASHTH · Mine. Not Mined.">
-    <h1>Book a private appointment</h1>
-    <p class="lead">See the collection, try the pieces on and talk them through, in Luxembourg, at a time that suits you.</p>
 
-    <div class="host">
-      <img src="../about/img/kuntal-shah.jpg" alt="Kuntal, Head of European Operations at ASHTH Europe" width="320" height="400">
-      <p>Your appointment is with Kuntal, who will confirm the time and place with you personally.<small>Head of European Operations · ASHTH Europe</small></p>
+<div class="topbar">Private appointments in Luxembourg with Kuntal Shah · Every day, 7:30 to 21:30</div>
+
+<header class="header" id="header">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="../" aria-label="ASHTH Europe home">
+      <img src="../about/img/ashth-logo-horizontal-white.png" alt="ASHTH. Mine. Not Mined.">
+      <span class="divider" aria-hidden="true"></span>
+      <span class="region">Europe</span>
+    </a>
+    <div class="menu" id="menu">
+      <a href="https://ashth.com/eu/lab-grown-diamond-rings" rel="noopener" target="_blank">Rings</a>
+      <a href="https://ashth.com/eu/lab-grown-diamond-earrings" rel="noopener" target="_blank">Earrings</a>
+      <a href="https://ashth.com/eu/lab-grown-diamond-bracelets" rel="noopener" target="_blank">Bangles/ Bracelets</a>
+      <a href="https://ashth.com/eu/lab-grown-diamond-necklace" rel="noopener" target="_blank">Necklaces</a>
+      <a href="https://ashth.com/eu/lab-grown-diamond-pendant" rel="noopener" target="_blank">Pendants</a>
+      <a href="../about/">About Us</a>
+      <a href="../invitation/">Launch Event</a>
+      <a class="cta" href="./" aria-current="page">Book An Appointment</a>
     </div>
+    <div class="tools">
+      <a href="https://ashth.com/eu" aria-label="Search" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <a href="https://ashth.com/eu/sign-up" aria-label="Account" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></a>
+      <a href="https://ashth.com/eu/wishlist" aria-label="Wishlist" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1.2 8.4 3.4 5 7 5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.6 0 5.8 3.4 4.5 6.7C19.5 16.4 12 21 12 21z"/></svg></a>
+      <a href="https://ashth.com/eu/cart" aria-label="Cart" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 2-1.5L21.5 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg></a>
+      <button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Open menu" id="menuToggle"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </nav>
+</header>
 
-    <form id="f" novalidate>
-      <label for="f-name">Your name *</label>
-      <input id="f-name" name="name" type="text" autocomplete="name" required>
-      <div class="row">
-        <div><label for="f-day">Preferred day *</label><input id="f-day" name="day" type="date" required></div>
-        <div><label for="f-time">Preferred time *</label><select id="f-time" name="time" required><option value="" selected disabled>Select</option><option>Morning (10 AM – 12 PM)</option><option>Lunchtime (12 – 2 PM)</option><option>Afternoon (2 – 5 PM)</option><option>Early evening (5 – 7 PM)</option></select></div>
+<main id="top">
+  <section class="book" id="book" aria-labelledby="book-title">
+    <div class="wrap grid">
+
+      <div class="intro">
+        <p class="eyebrow">Private Appointments · Luxembourg</p>
+        <h1 id="book-title">Book A Private Appointment</h1>
+        <p class="lede">See the collection, try the pieces on and talk them through with Kuntal, at a time that suits you.</p>
+        <div class="host">
+          <img src="../about/img/kuntal-shah.jpg" alt="Kuntal Shah-Narain" width="320" height="400">
+          <p><b>Kuntal Shah-Narain</b><span>Head of European Operations, ASHTH Europe</span></p>
+        </div>
       </div>
-      <label for="f-interest">I would like to see</label>
-      <select id="f-interest" name="interest"><option value="" selected>The whole collection</option><option>Engagement rings</option><option>Rings</option><option>Earrings</option><option>Necklaces and pendants</option><option>Bangles and bracelets</option><option>A bespoke piece</option></select>
-      <label for="f-phone">Mobile / WhatsApp</label>
-      <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
-      <label for="f-msg">Anything Kuntal should know</label>
-      <textarea id="f-msg" name="msg" placeholder="A piece you saw at the launch, a gift, a budget…"></textarea>
-      <p class="err" id="err" hidden></p>
-      <a class="btn" href="https://wa.me/352661860282" id="go-wa" target="_blank" rel="noopener">Request on WhatsApp</a>
-      <a class="btn ghost" href="mailto:kuntal@ashth.lu" id="go-mail">Request by email</a>
-      <p class="note">Your request opens in WhatsApp or your email app, ready to send to Kuntal. Private and without obligation.</p>
-    </form>
 
-    <div class="done" id="done" aria-live="polite">
-      <h2>Almost there</h2>
-      <p id="done-text">Your request is ready in WhatsApp. Press send, and Kuntal will reply to confirm the time and place.</p>
-      <p class="small">Nothing opened? <a href="https://wa.me/352661860282" id="again">Try again</a> · WhatsApp <a href="https://wa.me/352661860282" target="_blank" rel="noopener">+352 661 860 282</a> · <a href="mailto:kuntal@ashth.lu">kuntal@ashth.lu</a></p>
+      <div class="booker" aria-live="polite">
+        <form id="booking" novalidate>
+          <p class="notice" id="notice" hidden></p>
+
+          <div class="block">
+            <h2 class="step"><i>01</i> Choose a day</h2>
+            <div class="cal-head">
+              <button type="button" id="prevMonth" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+              <b id="monthLabel">Loading available times…</b>
+              <button type="button" id="nextMonth" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+            </div>
+            <div class="dow" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+            <div class="days" id="days" role="group" aria-label="Days"></div>
+            <p class="legend">Days with free times are shaded.</p>
+          </div>
+
+          <div class="block">
+            <h2 class="step"><i>02</i> Choose a time</h2>
+            <p class="hint" id="slotHint">Choose a day to see the free times.</p>
+            <div class="slots" id="slots" role="group" aria-label="Times"></div>
+            <p class="legend" id="tzNote" hidden>Times are Luxembourg time. Each appointment lasts one hour.</p>
+          </div>
+
+          <div class="block">
+            <h2 class="step"><i>03</i> Your details</h2>
+            <div class="fields">
+              <div class="field full"><label for="f-name">Your name *</label><input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80"></div>
+              <div class="field"><label for="f-email">Email *</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120"></div>
+              <div class="field"><label for="f-phone">Mobile / WhatsApp *</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30" placeholder="+352 …"></div>
+              <fieldset class="place">
+                <legend>Where *</legend>
+                <label><input type="radio" name="place" value="confirm" checked><span><b>Kuntal confirms the place</b>She will be in touch to agree where to meet in Luxembourg.</span></label>
+                <label><input type="radio" name="place" value="visit"><span><b>At my home or office</b>Kuntal brings the collection to you.</span></label>
+              </fieldset>
+              <div class="field full" id="addressField" hidden><label for="f-address">Address *</label><textarea id="f-address" name="address" autocomplete="street-address" maxlength="300" placeholder="Street, number, postcode and town"></textarea></div>
+              <div class="field full"><label for="f-interest">I would like to see</label><select id="f-interest" name="interest"><option value="">The whole collection</option><option>Engagement rings</option><option>Rings</option><option>Earrings</option><option>Necklaces and pendants</option><option>Bangles and bracelets</option><option>A bespoke piece</option></select></div>
+              <div class="field full"><label for="f-note">Anything Kuntal should know</label><textarea id="f-note" name="note" maxlength="1000" placeholder="A piece you saw at the launch, a gift, a budget…"></textarea></div>
+              <div class="hp" aria-hidden="true"><label for="f-company">Company</label><input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+            </div>
+          </div>
+
+          <div class="summary">
+            <p class="chosen" id="chosen">No time chosen yet<small>Choose a day and a time above.</small></p>
+            <button class="btn btn-book" type="submit" id="bookBtn">Book Appointment</button>
+          </div>
+          <p class="err" id="err" role="alert" hidden></p>
+          <div class="fallback" id="fallback" hidden>
+            <a class="btn btn-wa" id="fbWa" href="https://wa.me/352661860282" rel="noopener" target="_blank">Send On WhatsApp</a>
+            <a class="btn btn-outline-dark" id="fbMail" href="mailto:kuntal@ashth.lu">Send By Email</a>
+          </div>
+          <p class="privacy">Your details go only to Kuntal, to arrange your appointment.</p>
+        </form>
+
+        <div class="done" id="done" hidden tabindex="-1">
+          <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+          <p class="eyebrow">Booked</p>
+          <h2>Your appointment is booked</h2>
+          <p class="when" id="doneWhen"></p>
+          <dl>
+            <dt>Where</dt><dd id="doneWhere"></dd>
+            <dt>With</dt><dd>Kuntal Shah-Narain, ASHTH Europe</dd>
+            <dt>Reference</dt><dd id="doneRef"></dd>
+          </dl>
+          <p id="doneNext"></p>
+          <div class="actions">
+            <a class="btn btn-book" id="gcal" href="#" rel="noopener" target="_blank">Add To Google Calendar</a>
+            <a class="btn btn-outline-dark" id="ics" href="#" download="ashth-appointment.ics">Download Calendar File</a>
+          </div>
+          <p class="small">To change or cancel it, message Kuntal on <a id="doneWa" href="https://wa.me/352661860282" rel="noopener" target="_blank">WhatsApp</a> or write to <a href="mailto:kuntal@ashth.lu">kuntal@ashth.lu</a>.</p>
+        </div>
+      </div>
+
+      <div class="more">
+        <ul class="facts">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>One hour, one to one with Kuntal</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Every day, 7:30 to 21:30</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>In Luxembourg, at a place Kuntal agrees with you, or at your home or office</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18M12 21 8 9l4-6 4 6z"/></svg><span>Try the pieces on, ask about the ASHTH Cut, or begin a piece made to your wishes. Private and without obligation.</span></li>
+        </ul>
+        <p class="direct">Prefer to arrange it directly? <a href="https://wa.me/352661860282?text=Hello%20Kuntal%2C%20I%20would%20like%20to%20book%20a%20private%20ASHTH%20appointment." rel="noopener" target="_blank">WhatsApp +352 661 860 282</a> · <a href="mailto:kuntal@ashth.lu">kuntal@ashth.lu</a></p>
+      </div>
     </div>
+  </section>
+</main>
 
-    <div class="direct">
-      <p>Prefer to call or write directly?</p>
-      <p class="small"><a href="tel:+352661860282">+352 661 860 282</a> · <a href="mailto:kuntal@ashth.lu">kuntal@ashth.lu</a></p>
+
+<footer class="footer">
+  <div class="wrap cols">
+    <div class="about">
+      <img src="../about/img/ashth-logo-horizontal-white.png" alt="ASHTH. Mine. Not Mined.">
+      <p>Laboratory-grown diamond jewellery, certified and hallmarked, direct from our factory to Europe.</p>
+      <p class="office"><b>Luxembourg Office :</b><br>Kaleidoscopic Splendor s.a.r.l<br>5, Ave. Gaston Diderich<br>Luxembourg, L-1420</p>
+      <p class="office-phone"><a href="tel:+352661860282">+(352) 661 860 282</a></p>
+      <p class="office-phone"><a href="../appointment/">Book an appointment</a></p>
+    </div>
+    <nav class="links" aria-label="Customer care">
+      <h3>Customer Care</h3>
+      <a href="https://ashth.com/eu/privacy-policy" rel="noopener" target="_blank">Privacy Policy</a>
+      <a href="https://ashth.com/eu/terms-conditions" rel="noopener" target="_blank">Terms &amp; Conditions</a>
+      <a href="https://ashth.com/eu/return-policy" rel="noopener" target="_blank">Return Policy</a>
+      <a href="https://ashth.com/eu/shipping-policy" rel="noopener" target="_blank">Shipping Policy</a>
+    </nav>
+    <nav class="links" aria-label="Our company">
+      <h3>Our Company</h3>
+      <a href="../about/">About Us</a>
+      <a href="../invitation/">Luxembourg Launch</a>
+      <a href="https://ashth.com/eu/contact-us" rel="noopener" target="_blank">Contact Us</a>
+      <a href="https://ashth.com/eu/faqs-lab-grown-diamond-jewellery" rel="noopener" target="_blank">FAQs</a>
+    </nav>
+    <div>
+      <h3>Get Exclusive Offers and News</h3>
+      <form class="newsletter" id="newsletter" novalidate>
+        <label class="sr" for="newsletter-email">Your email address</label>
+        <input id="newsletter-email" type="email" placeholder="Your Email" autocomplete="email">
+        <button type="submit" aria-label="Subscribe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <h3 style="margin-top:22px">Follow Us</h3>
+      <div class="social">
+        <a href="https://www.instagram.com/ashth.luxembourg/" aria-label="ASHTH Europe on Instagram" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.linkedin.com/company/ashth-europe" aria-label="ASHTH Europe on LinkedIn" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><path d="M7.5 10v7M7.5 7.2v.1M11 17v-4.2c0-1.6 1-2.8 2.6-2.8s2.4 1.1 2.4 2.8V17M11 10v7"/></svg></a>
+        <a href="https://www.facebook.com/profile.php?id=61555633616342" aria-label="ASHTH on Facebook" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M13.5 21v-7h2.3l.4-2.7h-2.7V9.6c0-.8.3-1.3 1.4-1.3h1.4V5.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5v2H8.6V14h2.3v7"/></svg></a>
+      </div>
     </div>
   </div>
-  <footer>ASHTH · Mine. Not Mined. · <a href="../about/">About ASHTH</a> · <a href="../">ashth.eu</a></footer>
+  <div class="legal">
+    <div class="wrap inner">
+      <span>©2026 Ashth. All Rights Reserved | Managed &amp; Developed by Weingenious Technocrats.</span>
+      <span>ASHTH Europe is operated by Kaleidoscopic Splendor S.à r.l., Luxembourg.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="floating" aria-label="Quick actions">
+  <a class="cal" href="#book" aria-label="Book a private appointment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></a>
+  <a class="wa" href="https://wa.me/352661860282?text=Hello%20Kuntal%2C%20I%20would%20like%20to%20know%20more%20about%20ASHTH." rel="noopener" target="_blank" aria-label="Message Kuntal on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.3l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8zm-3 4.4c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5 0 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4l-.5-.3-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.3-1l.4-.6c.1-.2 0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4H9z"/></svg></a>
 </div>
+
 <script>
 (function(){
-  var PHONE='352661860282', EMAIL='kuntal@ashth.lu';
-  var f=document.getElementById('f'), err=document.getElementById('err');
-  var day=document.getElementById('f-day');
-  /* Earliest day: tomorrow, in the visitor's own calendar. */
-  try{var t=new Date();t.setDate(t.getDate()+1);day.min=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');}catch(e){}
-  /* A personal link (#n=First) from an email or WhatsApp pre-fills the name. */
-  try{var hn=(new URLSearchParams(location.hash.replace(/^#/,'')).get('n')||'').replace(/\+/g,' ').trim();if(hn)f.elements.name.value=hn;}catch(e){}
+  /* Header menu (phones). */
+  var hd=document.getElementById('header'),tg=document.getElementById('menuToggle');
+  if(tg){tg.addEventListener('click',function(){var o=hd.classList.toggle('open');tg.setAttribute('aria-expanded',o?'true':'false');tg.setAttribute('aria-label',o?'Close menu':'Open menu');});}
+  /* Newsletter: no mailing-list service yet, so the sign-up is an email to Kuntal. */
+  var nl=document.getElementById('newsletter');
+  if(nl){nl.addEventListener('submit',function(e){e.preventDefault();var i=document.getElementById('newsletter-email');var em=(i&&i.value||'').trim();
+    if(!em||em.indexOf('@')<1){i.focus();i.placeholder='Please enter your email';return;}
+    location.href='mailto:kuntal@ashth.lu?subject='+encodeURIComponent('Please add me to ASHTH Europe news')+'&body='+encodeURIComponent('Please send ASHTH Europe offers and news to: '+em);});}
 
-  function val(n){return (f.elements[n]?f.elements[n].value:'').trim();}
-  function niceDay(v){
-    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);if(!m)return v;
-    var d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));
-    return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+  /* ── Booking ─────────────────────────────────────────────────────────────
+     The backend (Apps Script web app, source in the ashth repo:
+     deliverables/apps-script/Appointments.gs) is the only source of truth for
+     free times and takes the booking under a lock, so a time can never be
+     booked twice. If it cannot be reached, the page falls back to sending the
+     request to Kuntal on WhatsApp or by email, using the standard hours below. */
+  var API='https://script.google.com/macros/s/AKfycbxiHZ6ortMo3PuUnttFQWG_Ush2nDe5kwSBA8b0xhKaihfrpyXwW4O_LcdYmwzamGHi/exec';
+  var PHONE='352661860282',EMAIL='kuntal@ashth.lu',TZ='Europe/Luxembourg';
+  var HOURS={days:[0,1,2,3,4,5,6],open:450,close:1290,step:30,len:60,lead:1,horizon:56};   /* every day 07:30–21:30; fallback only */
+  var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var WEEKDAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+  var f=document.getElementById('booking'),daysEl=document.getElementById('days'),slotsEl=document.getElementById('slots');
+  var label=document.getElementById('monthLabel'),prev=document.getElementById('prevMonth'),next=document.getElementById('nextMonth');
+  var err=document.getElementById('err'),btn=document.getElementById('bookBtn'),chosen=document.getElementById('chosen');
+  var notice=document.getElementById('notice'),fb=document.getElementById('fallback');
+  var S={open:{},mode:'loading',y:0,m:0,day:'',time:''};
+
+  function pad(n){return (n<10?'0':'')+n;}
+  function parse(d){var p=d.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));}
+  function longDay(d){var t=parse(d);return WEEKDAYS[t.getUTCDay()]+' '+t.getUTCDate()+' '+MONTHS[t.getUTCMonth()]+' '+t.getUTCFullYear();}
+  function hm(m){return pad(Math.floor(m/60))+':'+pad(m%60);}
+  function endOf(t){var p=t.split(':');return hm(+p[0]*60+ +p[1]+HOURS.len);}
+  function luxToday(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}catch(e){var n=new Date();return n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate());}}
+  function standardOpen(){
+    var o={},b=parse(luxToday()).getTime();
+    for(var n=HOURS.lead;n<=HOURS.horizon;n++){var d=new Date(b+n*864e5);if(HOURS.days.indexOf(d.getUTCDay())<0)continue;
+      var k=d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate()),l=[];for(var m=HOURS.open;m+HOURS.len<=HOURS.close;m+=HOURS.step)l.push(hm(m));o[k]=l;}
+    return o;
   }
+  function keys(){return Object.keys(S.open).sort();}
+
+  /* Calendar */
+  function renderMonth(){
+    var ks=keys();
+    if(!ks.length){label.textContent='No free times in the next weeks';daysEl.innerHTML='';prev.disabled=next.disabled=true;return;}
+    var first=parse(ks[0]),last=parse(ks[ks.length-1]);
+    label.textContent=MONTHS[S.m]+' '+S.y;
+    prev.disabled=(S.y*12+S.m)<=(first.getUTCFullYear()*12+first.getUTCMonth());
+    next.disabled=(S.y*12+S.m)>=(last.getUTCFullYear()*12+last.getUTCMonth());
+    var lead=(new Date(Date.UTC(S.y,S.m,1)).getUTCDay()+6)%7,n=new Date(Date.UTC(S.y,S.m+1,0)).getUTCDate(),h='';
+    for(var i=0;i<lead;i++)h+='<span class="pad"></span>';
+    for(var d=1;d<=n;d++){
+      var k=S.y+'-'+pad(S.m+1)+'-'+pad(d),fr=S.open[k],dn=WEEKDAYS[new Date(Date.UTC(S.y,S.m,d)).getUTCDay()]+' '+d+' '+MONTHS[S.m];
+      h+='<button type="button" data-day="'+k+'"'+(fr?' aria-label="'+dn+', '+fr.length+(fr.length===1?' time':' times')+' free"':' disabled aria-label="'+dn+', no free times"')+(k===S.day?' aria-pressed="true"':' aria-pressed="false"')+'>'+d+'</button>';
+    }
+    daysEl.innerHTML=h;
+  }
+  function renderSlots(){
+    var l=S.open[S.day]||[];
+    document.getElementById('slotHint').textContent=S.day?(l.length?longDay(S.day):'That day is now fully booked. Please choose another.'):'Choose a day to see the free times.';
+    document.getElementById('tzNote').hidden=!S.day;
+    /* Up to 27 start times a day: grouped so the list reads at a glance. */
+    var groups=[['Morning',0,720],['Afternoon',720,1020],['Evening',1020,1440]];
+    slotsEl.innerHTML=groups.map(function(g){
+      var b=l.filter(function(t){var p=t.split(':'),m=+p[0]*60+ +p[1];return m>=g[1]&&m<g[2];});
+      if(!b.length)return '';
+      return '<div class="slotgroup" role="group" aria-label="'+g[0]+'"><p>'+g[0]+'</p><div class="slotgrid">'+b.map(function(t){return '<button type="button" data-time="'+t+'" aria-pressed="'+(t===S.time)+'" aria-label="'+t+' to '+endOf(t)+'">'+t+'</button>';}).join('')+'</div></div>';
+    }).join('');
+  }
+  function renderChosen(){
+    chosen.innerHTML=S.day&&S.time
+      ?longDay(S.day)+' · '+S.time+' – '+endOf(S.time)+'<small>Luxembourg time · one hour with Kuntal</small>'
+      :'No time chosen yet<small>'+(S.day?'Choose a time above.':'Choose a day and a time above.')+'</small>';
+    syncFallback();
+  }
+  function render(){renderMonth();renderSlots();renderChosen();}
+  function goTo(d){var t=parse(d);S.y=t.getUTCFullYear();S.m=t.getUTCMonth();}
+
+  daysEl.addEventListener('click',function(e){var b=e.target.closest('button[data-day]');if(!b||b.disabled)return;S.day=b.getAttribute('data-day');S.time='';hideErr();render();
+    var s=slotsEl.querySelector('button');if(s&&window.matchMedia('(max-width:960px)').matches)slotsEl.scrollIntoView({behavior:'smooth',block:'center'});});
+  slotsEl.addEventListener('click',function(e){var b=e.target.closest('button[data-time]');if(!b)return;S.time=b.getAttribute('data-time');hideErr();renderSlots();renderChosen();});
+  prev.addEventListener('click',function(){S.m--;if(S.m<0){S.m=11;S.y--;}renderMonth();});
+  next.addEventListener('click',function(){S.m++;if(S.m>11){S.m=0;S.y++;}renderMonth();});
+
+  /* Place: an address is needed only for a visit. */
+  var addr=document.getElementById('addressField');
+  [].forEach.call(f.elements.place,function(r){r.addEventListener('change',function(){addr.hidden=f.elements.place.value!=='visit';});});
+
+  /* A personal link (#n=First, or the invitation's #c=…&n=First) pre-fills the name. */
+  var hp=new URLSearchParams(location.hash.replace(/^#/,''));
+  try{var nm=(hp.get('n')||'').replace(/\+/g,' ').trim().slice(0,80);if(nm)f.elements.name.value=nm;}catch(e){}
+  function source(){
+    var c=hp.get('c'),q=new URLSearchParams(location.search),u=q.get('utm_source');
+    if(c)return 'invitation link inv-'+c.replace(/[^a-z0-9]/gi,'').slice(0,20);
+    if(u)return 'utm '+u.slice(0,30)+(q.get('utm_campaign')?' / '+q.get('utm_campaign').slice(0,30):'');
+    try{if(document.referrer){var r=new URL(document.referrer);return r.host===location.host?'ashth.eu '+r.pathname:r.host;}}catch(e){}
+    return 'direct';
+  }
+
+  function val(n){var el=f.elements[n];return el?String(el.value||'').trim():'';}
+  function hideErr(){err.hidden=true;fb.hidden=true;[].forEach.call(f.querySelectorAll('.bad'),function(x){x.classList.remove('bad');});}
+  function showErr(m,field){err.textContent=m;err.hidden=false;if(field&&f.elements[field]){var el=f.elements[field];if(el.classList)el.classList.add('bad');if(el.focus)el.focus();}}
   function check(){
-    [].forEach.call(f.querySelectorAll('.bad'),function(el){el.classList.remove('bad');});
-    var fail=function(n,m){f.elements[n].classList.add('bad');err.textContent=m;err.hidden=false;f.elements[n].focus();return false;};
-    if(!val('name'))return fail('name','Please tell us your name.');
-    if(!val('day'))return fail('day','Please choose a day.');
-    if(day.min&&val('day')<day.min)return fail('day','Please choose a day from tomorrow onwards.');
-    if(!val('time'))return fail('time','Please choose a time of day.');
-    err.hidden=true;return true;
+    hideErr();
+    if(!S.day||!S.time){showErr(S.day?'Please choose a time.':'Please choose a day and a time.');(S.day?slotsEl:daysEl).scrollIntoView({behavior:'smooth',block:'center'});return false;}
+    if(val('name').length<2){showErr('Please tell us your name.','name');return false;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email'))){showErr('Please enter a valid email address.','email');return false;}
+    if(val('phone').replace(/\D/g,'').length<6){showErr('Please enter a mobile or WhatsApp number, with the country code.','phone');return false;}
+    if(f.elements.place.value==='visit'&&val('address').length<5){showErr('Please give the address where Kuntal should meet you.','address');return false;}
+    return true;
   }
   function message(){
-    var lines=['Hello Kuntal, I would like to book a private ASHTH appointment.','',
-      'Name: '+val('name'),
-      'Preferred day: '+niceDay(val('day')),
-      'Preferred time: '+val('time'),
+    var visit=f.elements.place.value==='visit';
+    var l=['Hello Kuntal, I would like to book a private ASHTH appointment.','',
+      'Day: '+(S.day?longDay(S.day):'(to agree)'),
+      'Time: '+(S.time?S.time+' – '+endOf(S.time)+' (Luxembourg time)':'(to agree)'),
+      'Name: '+val('name'),'Email: '+val('email'),'Mobile / WhatsApp: '+val('phone'),
+      'Where: '+(visit?'at my home or office, '+val('address'):'please confirm the place'),
       'I would like to see: '+(val('interest')||'The whole collection')];
-    if(val('phone'))lines.push('Mobile / WhatsApp: '+val('phone'));
-    if(val('msg'))lines.push('','Note: '+val('msg'));
-    lines.push('','(Sent from ashth.eu)');
-    return lines.join('\n');
+    if(val('note'))l.push('','Note: '+val('note'));
+    l.push('','(Sent from ashth.eu)');return l.join('\n');
   }
-  /* The two buttons are real links: their href is rebuilt on every keystroke, so a click
-     opens WhatsApp or the mail app natively (no pop-up blocker), and a click with a missing
-     field is stopped and explained instead. */
-  var wa=document.getElementById('go-wa'), mail=document.getElementById('go-mail'), again=document.getElementById('again');
-  function urls(){
-    return {
-      wa:'https://wa.me/'+PHONE+'?text='+encodeURIComponent(message()),
-      mail:'mailto:'+EMAIL+'?subject='+encodeURIComponent('Private appointment request · '+(val('name')||'ASHTH'))+'&body='+encodeURIComponent(message())
-    };
+  function syncFallback(){
+    document.getElementById('fbWa').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(message());
+    document.getElementById('fbMail').href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Private appointment request · '+(val('name')||'ASHTH'))+'&body='+encodeURIComponent(message());
   }
-  function sync(){var u=urls();wa.href=u.wa;mail.href=u.mail;}
-  f.addEventListener('input',sync);f.addEventListener('change',sync);sync();
-  function done(kind){
-    document.getElementById('done-text').textContent=kind==='wa'
-      ?'Your request is ready in WhatsApp. Press send, and Kuntal will reply to confirm the time and place.'
-      :'Your request is ready in your email app. Press send, and Kuntal will reply to confirm the time and place.';
-    again.href=kind==='wa'?wa.href:mail.href;
-    if(kind==='wa'){again.target='_blank';again.rel='noopener';}else{again.removeAttribute('target');}
-    document.getElementById('done').classList.add('show');
+  f.addEventListener('input',syncFallback);f.addEventListener('change',syncFallback);
+
+  function requestMode(why){
+    S.mode='request';
+    notice.textContent=why||'Online booking is not available at this moment. Choose a day and time, and your request goes to Kuntal on WhatsApp or by email; she will confirm it with you.';
+    notice.hidden=false;btn.textContent='Send Request On WhatsApp';
   }
-  wa.addEventListener('click',function(e){sync();if(!check()){e.preventDefault();return;}done('wa');});
-  mail.addEventListener('click',function(e){sync();if(!check()){e.preventDefault();return;}done('mail');});
-  window.__ashthAppointment={message:message,check:check,urls:urls};
+
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!check())return;
+    syncFallback();
+    if(S.mode==='request'){window.open(document.getElementById('fbWa').href,'_blank','noopener');fb.hidden=false;return;}
+    if(S.mode!=='live')return;
+    btn.disabled=true;btn.textContent='Booking…';
+    var body={a:'book',slot:S.day+'T'+S.time,name:val('name'),email:val('email'),phone:val('phone'),place:f.elements.place.value,
+      address:val('address'),interest:val('interest'),note:val('note'),source:source(),hp:val('company')};
+    var timer=new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},25000);});
+    Promise.race([fetch(API,{method:'POST',body:JSON.stringify(body)}).then(function(r){return r.json();}),timer])
+      .then(function(r){
+        btn.disabled=false;btn.textContent='Book Appointment';
+        if(r&&r.ok){done(r,body);return;}
+        var c=r&&r.code;
+        if(c==='taken'){showErr('Sorry, that time has just been taken. Please choose another.');S.time='';load(true);return;}
+        if(c==='limit'){showErr('You already have two appointments booked. To change one, message Kuntal on WhatsApp.');fb.hidden=false;return;}
+        if(c==='invalid'&&r.field&&r.field!=='slot'){showErr('Please check this field.',r.field);return;}
+        throw new Error(c||'error');
+      })
+      .catch(function(){
+        btn.disabled=false;btn.textContent='Book Appointment';
+        showErr('We could not complete the booking online. Send it to Kuntal instead, and she will confirm it with you:');fb.hidden=false;
+      });
+  });
+
+  /* Confirmation, with calendar links built from the times the backend returns. */
+  function done(r,b){
+    var visit=b.place==='visit',z=function(iso){return iso.replace(/[-:]/g,'').replace(/\.\d{3}/,'');};
+    document.getElementById('doneWhen').textContent=longDay(S.day)+', '+S.time+' – '+endOf(S.time)+' (Luxembourg time)';
+    document.getElementById('doneWhere').textContent=visit?'At your home or office: '+b.address:'In Luxembourg. Kuntal will confirm the place with you.';
+    document.getElementById('doneRef').textContent=r.ref;
+    document.getElementById('doneNext').textContent=visit
+      ?'Kuntal has your details and will be in touch before she comes to you.'
+      :'Kuntal has your details and will be in touch to agree where to meet.';
+    var title='Private appointment · ASHTH Europe',details='One hour with Kuntal Shah-Narain, ASHTH Europe. Reference '+r.ref+'. WhatsApp +352 661 860 282 · kuntal@ashth.lu',
+        loc=visit?'Your home or office':'Luxembourg (Kuntal will confirm the place)';
+    document.getElementById('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+z(r.start)+'/'+z(r.end)+'&details='+encodeURIComponent(details)+'&location='+encodeURIComponent(loc);
+    var esc=function(s){return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');};
+    var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ASHTH Europe//Appointments//EN','BEGIN:VEVENT','UID:'+r.ref+'@ashth.eu',
+      'DTSTAMP:'+z(new Date().toISOString()),'DTSTART:'+z(r.start),'DTEND:'+z(r.end),'SUMMARY:'+esc(title),'LOCATION:'+esc(visit?b.address:loc),
+      'DESCRIPTION:'+esc(details),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    document.getElementById('ics').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
+    document.getElementById('doneWa').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent('Hello Kuntal, about my ASHTH appointment on '+longDay(S.day)+' at '+S.time+' (reference '+r.ref+'): ');
+    f.hidden=true;var d=document.getElementById('done');d.hidden=false;d.focus({preventScroll:true});
+    d.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  /* Free times from the backend. */
+  function load(keepDay){
+    var timer=new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},15000);});
+    Promise.race([fetch(API+'?a=slots&_='+Date.now()).then(function(r){return r.json();}),timer])
+      .then(function(d){
+        if(!d||!d.ok||!d.open)throw new Error('bad');
+        S.open=d.open;S.mode='live';notice.hidden=true;btn.textContent='Book Appointment';
+        if(!keepDay||!S.open[S.day]){var ks=keys();if(ks.length)goTo(keepDay&&S.day?S.day:ks[0]);if(!keepDay)S.day='';}
+        if(S.time&&(S.open[S.day]||[]).indexOf(S.time)<0)S.time='';
+        render();
+      })
+      .catch(function(){
+        if(S.mode==='live')return;      /* keep the last good list */
+        S.open=standardOpen();var ks=keys();if(ks.length)goTo(ks[0]);requestMode();render();
+      });
+  }
+  load(false);
+  window.__ashthBooking={state:S,load:load,check:check,message:message};
 })();
+
 </script>
 </body>
 </html>
