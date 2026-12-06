@@ -382,7 +382,7 @@ details.cal>summary::-webkit-details-marker{display:none}
 .films .head .caps{color:#C9B079}
 .films .head h2{font-family:var(--display);font-weight:700;letter-spacing:.03em;text-transform:uppercase;font-size:clamp(26px,3vw,40px);line-height:1.05;color:var(--ivory);margin:0}
 .films .head p{max-width:40em;color:rgba(237,230,211,.85);margin:0}
-.player{position:relative;max-width:980px;margin-inline:auto;padding:0 18px 18px 0}
+.player{position:relative;padding:0 18px 18px 0}
 .player::after{content:"";position:absolute;inset:18px 0 0 18px;border:1px solid rgba(200,172,108,.6);pointer-events:none}
 .player video{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:848/480;background:var(--forest-deep);object-fit:cover}
 .player .play{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-60%);width:clamp(72px,8vw,96px);height:clamp(72px,8vw,96px);border-radius:50%;border:1px solid #C8AC6C;background:rgba(19,38,36,.55);color:#C8AC6C;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(4px);transition:background .25s,transform .25s}
@@ -398,12 +398,16 @@ details.cal>summary::-webkit-details-marker{display:none}
 .player .ep-arrow[hidden]{display:none}
 .player.playing .ep-arrow{opacity:.6}
 .player:hover .ep-arrow,.player .ep-arrow:focus-visible{opacity:1}
-.films .meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 32px;max-width:980px;margin:14px auto 0;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(237,230,211,.65)}
+.films .meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 32px;margin:14px 0 0;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(237,230,211,.65)}
 .films .meta b{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--ivory);font-size:20px;letter-spacing:0;text-transform:none}
-.episodes{list-style:none;margin:clamp(22px,3vw,34px) auto 0;padding:0;max-width:980px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.films .wrap{max-width:1120px}
+.filmgrid{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,25vw,330px);gap:clamp(18px,2.4vw,30px);align-items:start}
+.stage{min-width:0}
+.episodes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(10px,1.2vw,16px)}
 .episodes li{min-width:0}
-.ep{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;margin:0;padding:0;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
-.ep-img{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--forest-deep);margin-bottom:10px;outline:1px solid transparent;outline-offset:3px;transition:outline-color .25s}
+.ep{display:flex;flex-direction:row;align-items:flex-start;gap:12px;width:100%;margin:0;padding:0;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.ep-text{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ep-img{position:relative;display:block;flex:0 0 clamp(104px,10.5vw,136px);width:clamp(104px,10.5vw,136px);aspect-ratio:16/9;overflow:hidden;background:var(--forest-deep);margin:0;outline:1px solid transparent;outline-offset:3px;transition:outline-color .25s}
 .ep-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .25s;opacity:.82}
 .ep:hover .ep-img img,.ep[aria-current="true"] .ep-img img{opacity:1}
 .ep:hover .ep-img img{transform:scale(1.04)}
@@ -413,9 +417,9 @@ details.cal>summary::-webkit-details-marker{display:none}
 .ep-dur{position:absolute;right:8px;bottom:8px;padding:2px 7px;font-family:var(--sans);font-size:11px;letter-spacing:.08em;color:#fff;background:rgba(19,38,36,.75);font-variant-numeric:tabular-nums}
 .ep-n{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:#C9B079}
 .ep-n em{font-style:normal;margin-left:6px;padding:1px 6px;border:1px solid #C8AC6C;letter-spacing:.18em}
-.ep-t{font-family:var(--serif);font-size:clamp(19px,1.5vw,22px);line-height:1.25;color:var(--ivory)}
-.ep-s{font-family:var(--sans);font-size:13px;line-height:1.55;color:rgba(237,230,211,.7)}
-@media (max-width:760px){.episodes{grid-template-columns:repeat(2,minmax(0,1fr))}.player .ep-arrow.next{right:28px}}
+.ep-t{font-family:var(--serif);font-size:clamp(17px,1.35vw,20px);line-height:1.2;color:var(--ivory)}
+.ep-s{font-family:var(--sans);font-size:12px;line-height:1.45;color:rgba(237,230,211,.7);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:900px){.filmgrid{grid-template-columns:1fr}.episodes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}.ep{flex-direction:column;gap:4px}.ep-img{flex:none;width:100%;margin-bottom:8px}.ep-s{-webkit-line-clamp:3}.player .ep-arrow.next{right:28px}}
 
 .host .book{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
 @media (max-width:860px){.typanel{max-width:560px}}
@@ -544,6 +548,8 @@ details.cal>summary::-webkit-details-marker{display:none}
       <h2 id="film-title">Four episodes. Mine. Not Mined.</h2>
       <p>Four short films made for the launch, each with one ASHTH piece, worn where it belongs: in the middle of an ordinary, beautiful day.</p>
     </div>
+    <div class="filmgrid">
+    <div class="stage">
     <div class="player" id="player">
       <video id="adVideo" controls playsinline preload="metadata" poster="../about/video/ep1-mine-not-mined-poster.jpg?v=3" width="1280" height="720" aria-label="Episode 1: Mine. Not Mined." src="../about/video/ep1-mine-not-mined.mp4?v=3">
         Your browser does not support embedded video. <a href="../about/video/ep1-mine-not-mined.mp4?v=3">Download the film</a> instead.
@@ -562,40 +568,42 @@ details.cal>summary::-webkit-details-marker{display:none}
       <b id="filmNow">Episode 1 · Mine. Not Mined.</b>
       <span id="filmInfo">00:30 · The earrings · ashth.eu</span>
     </div>
+    </div>
     <ol class="episodes" aria-label="Episodes">
         <li>
           <button type="button" class="ep" id="episode-1" aria-current="true" data-n="1" data-title="Mine. Not Mined." data-src="../about/video/ep1-mine-not-mined.mp4?v=3" data-poster="../about/video/ep1-mine-not-mined-poster.jpg?v=3" data-info="00:30 · The earrings · ashth.eu">
             <span class="ep-img"><img src="../about/video/ep1-mine-not-mined-thumb.jpg?v=3" alt="" width="640" height="360" loading="lazy"><span class="ep-dur">0:30</span></span>
-            <span class="ep-n">Episode 1</span>
+            <span class="ep-text"><span class="ep-n">Episode 1</span>
             <span class="ep-t">Mine. Not Mined.</span>
-            <span class="ep-s">A colleague decides Jessica’s diamond earrings must have been her mother’s.</span>
+            <span class="ep-s">A colleague decides Jessica’s diamond earrings must have been her mother’s.</span></span>
           </button>
         </li>
         <li>
           <button type="button" class="ep" id="episode-2" data-n="2" data-title="The Ring" data-src="../about/video/ep2-the-ring.mp4?v=2" data-poster="../about/video/ep2-the-ring-poster.jpg?v=2" data-info="00:46 · The engagement ring · ashth.eu">
             <span class="ep-img"><img src="../about/video/ep2-the-ring-thumb.jpg?v=2" alt="" width="640" height="360" loading="lazy"><span class="ep-dur">0:46</span></span>
-            <span class="ep-n">Episode 2</span>
+            <span class="ep-text"><span class="ep-n">Episode 2</span>
             <span class="ep-t">The Ring</span>
-            <span class="ep-s">The same colleague comes back with a ring of his own to show her.</span>
+            <span class="ep-s">The same colleague comes back with a ring of his own to show her.</span></span>
           </button>
         </li>
         <li>
           <button type="button" class="ep" id="episode-3" data-n="3" data-title="The Upgrade" data-src="../about/video/ep3-the-upgrade.mp4" data-poster="../about/video/ep3-the-upgrade-poster.jpg" data-info="00:53 · The bangle · ashth.eu">
             <span class="ep-img"><img src="../about/video/ep3-the-upgrade-thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="ep-dur">0:53</span></span>
-            <span class="ep-n">Episode 3</span>
+            <span class="ep-text"><span class="ep-n">Episode 3</span>
             <span class="ep-t">The Upgrade</span>
-            <span class="ep-s">Jessica comes in for a slim bangle and is shown something with far more presence.</span>
+            <span class="ep-s">Jessica comes in for a slim bangle and is shown something with far more presence.</span></span>
           </button>
         </li>
         <li>
           <button type="button" class="ep" id="episode-4" data-n="4" data-title="The Diamond Test" data-src="../about/video/ep4-the-diamond-test.mp4" data-poster="../about/video/ep4-the-diamond-test-poster.jpg" data-info="00:33 · The pendant · ashth.eu">
             <span class="ep-img"><img src="../about/video/ep4-the-diamond-test-thumb.jpg" alt="" width="640" height="360" loading="lazy"><span class="ep-dur">0:33</span></span>
-            <span class="ep-n">Episode 4 <em>New</em></span>
+            <span class="ep-text"><span class="ep-n">Episode 4 <em>New</em></span>
             <span class="ep-t">The Diamond Test</span>
-            <span class="ep-s">On a rooftop at dusk, a friend tries the phone-torch test on Jessica’s pendant.</span>
+            <span class="ep-s">On a rooftop at dusk, a friend tries the phone-torch test on Jessica’s pendant.</span></span>
           </button>
         </li>
       </ol>
+    </div>
   </div>
 </section>
 
