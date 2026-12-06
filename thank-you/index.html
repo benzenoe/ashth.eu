@@ -369,9 +369,12 @@ details.cal>summary::-webkit-details-marker{display:none}
 .memento{max-width:1000px;margin:clamp(36px,5vw,72px) auto 0;padding-inline:var(--gutter);text-align:center;color:#C8AC6C}
 .memento a,.timeline a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(200,172,108,.55)}
 .memento a:hover,.timeline a:hover{border-bottom-color:#C8AC6C}
-.feature{margin:0;width:100%;height:min(60vh,560px);overflow:hidden;position:relative;background:var(--forest-deep)}
-.feature img{width:100%;height:100%;object-fit:cover;object-position:center 58%;display:block}
-.feature::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(19,38,36,.45) 0%,rgba(19,38,36,0) 22%,rgba(19,38,36,0) 78%,rgba(19,38,36,.5) 100%)}
+/* The rings stay fixed while the page scrolls past: a fixed layer clipped to this band
+   (clip-path, so it also works on iOS, where background-attachment:fixed does not). */
+.feature{margin:0;width:100%;height:min(72vh,640px);position:relative;overflow:hidden;clip-path:inset(0);isolation:isolate;background:var(--forest-deep)}
+.feature::before{content:"";position:fixed;inset:0;z-index:-1;background:url(../img/invite-rings-leaf.jpg) center 45%/cover no-repeat}
+.feature::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(19,38,36,.5) 0%,rgba(19,38,36,0) 22%,rgba(19,38,36,0) 78%,rgba(19,38,36,.55) 100%)}
+@media (prefers-reduced-motion:reduce){.feature::before{position:absolute}}
 .host .book{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
 @media (max-width:860px){.typanel{max-width:560px}}
 </style>
@@ -447,7 +450,7 @@ details.cal>summary::-webkit-details-marker{display:none}
   </div>
 </section>
 
-<figure class="feature"><img src="../img/invite-rings-leaf.jpg" alt="Two ASHTH octagonal laboratory-grown diamond rings in golden light." width="1166" height="1068" loading="lazy"></figure>
+<div class="feature" role="img" aria-label="Two ASHTH octagonal laboratory-grown diamond rings in golden light."></div>
 
 <section class="connect" id="follow" aria-labelledby="connect-title">
   <div class="wrap">
