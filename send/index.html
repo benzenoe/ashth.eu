@@ -65,6 +65,7 @@ label.incl{display:flex;gap:8px;align-items:center;font-size:13px;color:#4a5a48;
 
 Thank you for being part of the ASHTH launch in Luxembourg. Whether you were with us at MOB-ART studio on 3 December or cheered us on from afar, your support meant a great deal to us, and the evening was a huge success.
 {card}
+That page is where the pictures from the evening and our news will appear. You can also follow us on Instagram @ashth.luxembourg, and on Facebook and LinkedIn as Ashth Europe.
 
 Our wish was for the diamonds, the craftsmanship and the artistry to be more than anyone expected, and the reactions in the room meant everything to us.
 
@@ -156,7 +157,7 @@ ASHTH · Mine. Not Mined.</textarea>
 <h2 class="sec" id="secTop" hidden>RSVP'd — thank-you</h2>
 <table><thead><tr><th>#</th><th>Name</th><th>Number</th><th></th><th>Sent</th></tr></thead><tbody id="tb"></tbody></table>
 <div id="thxBottom" hidden>
-<h2 class="sec">Invited, no RSVP — private consultation</h2>
+<h2 class="sec">Invited, no RSVP — private consultation &nbsp;<small style="font-weight:400;letter-spacing:0;text-transform:none">({first} = first name · {card} = thank-you page with the pictures and social links · {book} = appointment page)</small></h2>
 <div class="panel"><b>Consultation message — invited guests who did not RSVP &nbsp;<small>({first} = first name · {book} = private appointment page)</small></b>
 <textarea id="tplBook">Dear {first},
 
@@ -165,6 +166,9 @@ Our Luxembourg launch at MOB-ART studio on 3 December was a wonderful evening. I
 The response has been overwhelming, so we are now offering private consultations: see the ASHTH collection in Luxembourg, try the pieces on and talk them through with me, at a time that suits you and without obligation.
 
 The launch offer we made to our guests on the evening is open to you too: 15% off any piece in the collection, at your private consultation or simply by message.
+
+The pictures from the evening will appear here, where you can also follow us on Instagram, Facebook and LinkedIn:
+{card}
 
 Choose a day and time here:
 {book}
@@ -306,7 +310,7 @@ function remMsgFor(c){
     .split('{calendar}').join(CAL).split('{map}').join(MAP);
 }
 function thxMsgFor(c){var n=firstParam(c);return document.getElementById('tplThx').value.split('{first}').join(c.f).split('{card}').join(CARD+'#n='+n).split('{book}').join(BOOK+'#n='+n);}
-function bookMsgFor(c){return document.getElementById('tplBook').value.split('{first}').join(c.f).split('{book}').join(BOOK+'#n='+firstParam(c));}
+function bookMsgFor(c){var n=firstParam(c);return document.getElementById('tplBook').value.split('{first}').join(c.f).split('{card}').join(CARD+'#n='+n).split('{book}').join(BOOK+'#n='+n);}
 function bodyFor(c,kind){if(kind==='thx')return thxMsgFor(c);if(kind==='book')return bookMsgFor(c);return MODE==='rem'?remMsgFor(c):(MODE==='film'?filmMsgFor(c):msgFor(c));}
 function link(c,kind){
   return 'https://wa.me/'+c.p.replace(/\D/g,'')+'?text='+encodeURIComponent(bodyFor(c,kind));
