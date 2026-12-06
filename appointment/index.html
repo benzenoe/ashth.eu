@@ -205,6 +205,12 @@ a{color:var(--forest-2)}
 .place label b{display:block;font-weight:500;color:var(--ink);font-size:15px;margin-bottom:2px}
 .place input{margin:3px 0 0;accent-color:var(--teal);flex:none}
 .place label:has(input:checked){border-color:var(--teal);background:var(--white)}
+.interest{grid-column:1/-1;margin:0;padding:0;border:0;display:flex;flex-wrap:wrap;gap:8px}
+.interest legend{display:block;padding:0;margin:0 0 6px;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--body)}
+.interest .hint{flex-basis:100%;margin:0 0 2px}
+.interest label{display:inline-flex;gap:9px;align-items:center;padding:10px 14px;border:1px solid var(--line);background:var(--mist);cursor:pointer;font-size:15px;line-height:1.3;color:var(--ink)}
+.interest input{margin:0;width:16px;height:16px;accent-color:var(--teal);flex:none}
+.interest label:has(input:checked){border-color:var(--teal);background:var(--white)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
 .summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;border-top:1px solid var(--line)}
@@ -328,7 +334,17 @@ a{color:var(--forest-2)}
                 <label><input type="radio" name="place" value="visit"><span><b>At my home or office</b>Kuntal brings the collection to you.</span></label>
               </fieldset>
               <div class="field full" id="addressField" hidden><label for="f-address">Address *</label><textarea id="f-address" name="address" autocomplete="street-address" maxlength="300" placeholder="Street, number, postcode and town"></textarea></div>
-              <div class="field full"><label for="f-interest">I would like to see</label><select id="f-interest" name="interest"><option value="">The whole collection</option><option>Engagement rings</option><option>Rings</option><option>Earrings</option><option>Necklaces and pendants</option><option>Bangles and bracelets</option><option>A bespoke piece</option></select></div>
+              <fieldset class="interest">
+                <legend>I would like to see</legend>
+                <p class="hint">Choose as many as you like.</p>
+                <label><input type="checkbox" name="interest" value="The whole collection" data-all checked><span>The whole collection</span></label>
+                <label><input type="checkbox" name="interest" value="Engagement rings"><span>Engagement rings</span></label>
+                <label><input type="checkbox" name="interest" value="Rings"><span>Rings</span></label>
+                <label><input type="checkbox" name="interest" value="Earrings"><span>Earrings</span></label>
+                <label><input type="checkbox" name="interest" value="Necklaces and pendants"><span>Necklaces and pendants</span></label>
+                <label><input type="checkbox" name="interest" value="Bangles and bracelets"><span>Bangles and bracelets</span></label>
+                <label><input type="checkbox" name="interest" value="A bespoke piece"><span>A bespoke piece</span></label>
+              </fieldset>
               <div class="field full"><label for="f-note">Anything Kuntal should know</label><textarea id="f-note" name="note" maxlength="1000" placeholder="A piece you saw at the launch, a gift, a budget…"></textarea></div>
               <div class="hp" aria-hidden="true"><label for="f-company">Company</label><input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
             </div>
@@ -526,6 +542,15 @@ a{color:var(--forest-2)}
   var addr=document.getElementById('addressField');
   [].forEach.call(f.elements.place,function(r){r.addEventListener('change',function(){addr.hidden=f.elements.place.value!=='visit';});});
 
+  /* What to see: any number of choices; "The whole collection" stands alone and comes back when nothing is ticked. */
+  var ints=[].slice.call(f.querySelectorAll('input[name=interest]')),allBox=f.querySelector('input[name=interest][data-all]');
+  ints.forEach(function(c){c.addEventListener('change',function(){
+    if(c===allBox){if(c.checked)ints.forEach(function(o){if(o!==allBox)o.checked=false;});}
+    else if(c.checked)allBox.checked=false;
+    if(!ints.some(function(o){return o.checked;}))allBox.checked=true;
+  });});
+  function interests(){return ints.filter(function(o){return o.checked&&o!==allBox;}).map(function(o){return o.value;}).join(', ');}
+
   /* A personal link (#n=First, or the invitation's #c=…&n=First) pre-fills the name. */
   var hp=new URLSearchParams(location.hash.replace(/^#/,''));
   try{var nm=(hp.get('n')||'').replace(/\+/g,' ').trim().slice(0,80);if(nm)f.elements.name.value=nm;}catch(e){}
@@ -556,7 +581,7 @@ a{color:var(--forest-2)}
       'Time: '+(S.time?S.time+' – '+endOf(S.time)+' (Luxembourg time)':'(to agree)'),
       'Name: '+val('name'),'Email: '+val('email'),'Mobile / WhatsApp: '+val('phone'),
       'Where: '+(visit?'at my home or office, '+val('address'):f.elements.place.value==='ashth'?'at ASHTH\'s offices in Luxembourg':'please confirm the place'),
-      'I would like to see: '+(val('interest')||'The whole collection')];
+      'I would like to see: '+(interests()||'The whole collection')];
     if(val('note'))l.push('','Note: '+val('note'));
     l.push('','(Sent from ashth.eu)');return l.join('\n');
   }
@@ -580,7 +605,7 @@ a{color:var(--forest-2)}
     if(S.mode!=='live')return;
     btn.disabled=true;btn.textContent='Booking…';
     var body={a:'book',slot:S.day+'T'+S.time,name:val('name'),email:val('email'),phone:val('phone'),place:f.elements.place.value,
-      address:val('address'),interest:val('interest'),note:val('note'),source:source(),hp:val('company')};
+      address:val('address'),interest:interests(),note:val('note'),source:source(),hp:val('company')};
     var timer=new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},25000);});
     Promise.race([fetch(API,{method:'POST',body:JSON.stringify(body)}).then(function(r){return r.json();}),timer])
       .then(function(r){
