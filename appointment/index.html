@@ -189,6 +189,7 @@ a{color:var(--forest-2)}
 .slots button{min-height:46px;font:inherit;font-size:16px;font-weight:500;letter-spacing:.04em;background:var(--white);color:var(--ink);border:1px solid var(--line);cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease}
 .slots button:hover{border-color:var(--teal)}
 .slots button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--white)}
+.slots button.taken,.slots button.taken:hover{background:none;color:#9BA597;border:1px dashed var(--line);text-decoration:line-through;cursor:not-allowed}
 .hint{font-size:var(--fs-small);color:var(--body)}
 
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
@@ -311,7 +312,7 @@ a{color:var(--forest-2)}
             <h2 class="step"><i>02</i> Choose a time</h2>
             <p class="hint" id="slotHint">Choose a day to see the free times.</p>
             <div class="slots" id="slots" role="group" aria-label="Times"></div>
-            <p class="legend" id="tzNote" hidden>Times are Luxembourg time. Each appointment lasts one hour.</p>
+            <p class="legend" id="tzNote" hidden>Times are Luxembourg time. Each appointment lasts one hour. Crossed-out times are already taken.</p>
           </div>
 
           <div class="block">
@@ -470,6 +471,9 @@ a{color:var(--forest-2)}
     return o;
   }
   function keys(){return Object.keys(S.open).sort();}
+  /* Every start time of a day (07:30 … 20:30), so taken ones can be shown crossed out instead of hidden. */
+  function dayTimes(free){var l=[];for(var m=HOURS.open;m+HOURS.len<=HOURS.close;m+=HOURS.step)l.push(hm(m));
+    (free||[]).forEach(function(t){if(l.indexOf(t)<0)l.push(t);});return l.sort();}
 
   /* Calendar */
   function renderMonth(){
@@ -492,11 +496,14 @@ a{color:var(--forest-2)}
     document.getElementById('slotHint').textContent=S.day?(l.length?longDay(S.day):'That day is now fully booked. Please choose another.'):'Choose a day to see the free times.';
     document.getElementById('tzNote').hidden=!S.day;
     /* Up to 27 start times a day: grouped so the list reads at a glance. */
-    var groups=[['Morning',0,720],['Afternoon',720,1020],['Evening',1020,1440]];
+    var groups=[['Morning',0,720],['Afternoon',720,1020],['Evening',1020,1440]],all=S.day&&l.length?dayTimes(l):[];
     slotsEl.innerHTML=groups.map(function(g){
-      var b=l.filter(function(t){var p=t.split(':'),m=+p[0]*60+ +p[1];return m>=g[1]&&m<g[2];});
+      var b=all.filter(function(t){var p=t.split(':'),m=+p[0]*60+ +p[1];return m>=g[1]&&m<g[2];});
       if(!b.length)return '';
-      return '<div class="slotgroup" role="group" aria-label="'+g[0]+'"><p>'+g[0]+'</p><div class="slotgrid">'+b.map(function(t){return '<button type="button" data-time="'+t+'" aria-pressed="'+(t===S.time)+'" aria-label="'+t+' to '+endOf(t)+'">'+t+'</button>';}).join('')+'</div></div>';
+      return '<div class="slotgroup" role="group" aria-label="'+g[0]+'"><p>'+g[0]+'</p><div class="slotgrid">'+b.map(function(t){
+        return l.indexOf(t)<0
+          ?'<button type="button" class="taken" data-time="'+t+'" disabled aria-label="'+t+', not available">'+t+'</button>'
+          :'<button type="button" data-time="'+t+'" aria-pressed="'+(t===S.time)+'" aria-label="'+t+' to '+endOf(t)+'">'+t+'</button>';}).join('')+'</div></div>';
     }).join('');
   }
   function renderChosen(){
@@ -508,9 +515,9 @@ a{color:var(--forest-2)}
   function render(){renderMonth();renderSlots();renderChosen();}
   function goTo(d){var t=parse(d);S.y=t.getUTCFullYear();S.m=t.getUTCMonth();}
 
-  daysEl.addEventListener('click',function(e){var b=e.target.closest('button[data-day]');if(!b||b.disabled)return;S.day=b.getAttribute('data-day');S.time='';hideErr();render();
+  daysEl.addEventListener('click',function(e){var b=e.target.closest('button[data-day]');if(!b||b.disabled)return;S.day=b.getAttribute('data-day');S.time='';hideErr();render();refresh(30000);
     var s=slotsEl.querySelector('button');if(s&&window.matchMedia('(max-width:960px)').matches)slotsEl.scrollIntoView({behavior:'smooth',block:'center'});});
-  slotsEl.addEventListener('click',function(e){var b=e.target.closest('button[data-time]');if(!b)return;S.time=b.getAttribute('data-time');hideErr();renderSlots();renderChosen();});
+  slotsEl.addEventListener('click',function(e){var b=e.target.closest('button[data-time]');if(!b||b.disabled)return;S.time=b.getAttribute('data-time');hideErr();renderSlots();renderChosen();});
   prev.addEventListener('click',function(){S.m--;if(S.m<0){S.m=11;S.y--;}renderMonth();});
   next.addEventListener('click',function(){S.m++;if(S.m>11){S.m=0;S.y++;}renderMonth();});
 
@@ -579,7 +586,8 @@ a{color:var(--forest-2)}
         btn.disabled=false;btn.textContent='Book Appointment';
         if(r&&r.ok){done(r,body);return;}
         var c=r&&r.code;
-        if(c==='taken'){showErr('Sorry, that time has just been taken. Please choose another.');S.time='';load(true);return;}
+        if(c==='taken'){var a=S.open[S.day]||[],i=a.indexOf(S.time);if(i>=0)a.splice(i,1);
+          var gone=S.time;S.time='';render();showErr('Sorry, '+gone+' has just been taken, so it is now crossed out. Please choose another time.');load(true);return;}
         if(c==='limit'){showErr('You already have two appointments booked. To change one, message Kuntal on WhatsApp.');fb.hidden=false;return;}
         if(c==='invalid'&&r.field&&r.field!=='slot'){showErr('Please check this field.',r.field);return;}
         throw new Error(c||'error');
@@ -618,16 +626,23 @@ a{color:var(--forest-2)}
     Promise.race([fetch(API+'?a=slots&_='+Date.now()).then(function(r){return r.json();}),timer])
       .then(function(d){
         if(!d||!d.ok||!d.open)throw new Error('bad');
-        S.open=d.open;S.mode='live';notice.hidden=true;btn.textContent='Book Appointment';
+        S.open=d.open;S.mode='live';S.loaded=Date.now();notice.hidden=true;if(!btn.disabled)btn.textContent='Book Appointment';
         if(!keepDay||!S.open[S.day]){var ks=keys();if(ks.length)goTo(keepDay&&S.day?S.day:ks[0]);if(!keepDay)S.day='';}
-        if(S.time&&(S.open[S.day]||[]).indexOf(S.time)<0)S.time='';
+        var lost=S.time&&(S.open[S.day]||[]).indexOf(S.time)<0?S.time:'';
+        if(lost)S.time='';
         render();
+        if(lost)showErr('Sorry, '+lost+' has just been taken, so it is now crossed out. Please choose another time.');
       })
       .catch(function(){
         if(S.mode==='live')return;      /* keep the last good list */
         S.open=standardOpen();var ks=keys();if(ks.length)goTo(ks[0]);requestMode();render();
       });
   }
+  /* Keep the times current while the page is open: every 2 minutes, and when the guest comes back to the tab. */
+  function refresh(age){if(S.mode!=='live'||document.hidden||btn.disabled||f.hidden)return;if(Date.now()-(S.loaded||0)>=age)load(true);}
+  setInterval(function(){refresh(120000);},30000);
+  document.addEventListener('visibilitychange',function(){refresh(30000);});
+  window.addEventListener('focus',function(){refresh(30000);});
   load(false);
   window.__ashthBooking={state:S,load:load,check:check,message:message};
 })();
