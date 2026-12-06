@@ -60,7 +60,7 @@ label.incl{display:flex;gap:8px;align-items:center;font-size:13px;color:#4a5a48;
 <div id="app" hidden>
 <div class="modes"><button type="button" id="mInv" class="on">Invitation</button><button type="button" id="mFilm">Film — no RSVP yet</button><button type="button" id="mRem">Reminder — RSVP'd</button><button type="button" id="mThx">Thank you</button></div>
 <div class="panel" id="thxPanel" hidden><b>Thank-you message — guests who RSVP'd &nbsp;<small>({first} = first name · {card} = the thank-you card page, shown as the link preview · {book} = private appointment page)</small></b>
-<div class="thxcard"><img src="../img/thanks/thank-you-card.jpg" alt="Thank You Luxembourg card" width="110"><div class="t">The card travels with the first link in the message: WhatsApp and Messages show it as the preview of <b>{card}</b> (www.ashth.eu/invitation/, which greets the guest by name and offers the appointment). To send the card itself as a picture as well, save it to this device and attach it in the chat before you press send.<br><a class="dl" href="../img/thanks/thank-you-card.jpg" download="ASHTH Thank You Luxembourg.jpg">Save the card image</a></div></div>
+<div class="thxcard"><img src="../img/thanks/thank-you-card.jpg" alt="Thank You Luxembourg card" width="110"><div class="t">The card travels with the first link in the message: WhatsApp and Messages show it as the preview of <b>{card}</b> (www.ashth.eu/thank-you/, which greets the guest by name and offers the appointment). To send the card itself as a picture as well, save it to this device and attach it in the chat before you press send.<br><a class="dl" href="../img/thanks/thank-you-card.jpg" download="ASHTH Thank You Luxembourg.jpg">Save the card image</a></div></div>
 <textarea id="tplThx">Dear {first},
 
 Thank you for being part of the ASHTH launch in Luxembourg. Whether you were with us at MOB-ART studio on 3 December or cheered us on from afar, your support meant a great deal to us, and the evening was a huge success.
@@ -196,7 +196,7 @@ var R=[];var remDone={};var rsvpsLoaded=false;try{remDone=JSON.parse(localStorag
 var thxDone={},bookDone={};try{thxDone=JSON.parse(localStorage.getItem('ashth-thx')||'{}');bookDone=JSON.parse(localStorage.getItem('ashth-book')||'{}');}catch(e){}
 var CAL='https://www.ashth.eu/ashth-luxembourg-launch.ics';var MAP='https://maps.google.com/?q=49.6135454,6.1276758';
 /* Thank-you tab (5 Dec): the card page greets the guest by name (#n=) and the appointment page pre-fills it. */
-var CARD='https://www.ashth.eu/invitation/';var BOOK='https://www.ashth.eu/appointment/';
+var CARD='https://www.ashth.eu/thank-you/';var BOOK='https://www.ashth.eu/appointment/';
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 /* First name for the greeting: the first word, or the first word inside brackets when they hold a full name, e.g. 'Mathis Caroline Creche Mom (Caroline Bocklandt)'. */
 function firstName(n){var m=String(n).match(/\(([^)]+)\)\s*$/);var bw=m?m[1].trim().split(/\s+/):[];var src=(bw.length>1&&bw.every(function(w){return /^[A-ZÀ-Þ]/.test(w);})&&!/\b(Mum|Mom|Dad|Father|Mother|Friend|Neighbour)\b/i.test(m[1]))?m[1]:String(n);var w=(src.trim().split(/\s+/)[0]||'').replace(/^[^A-Za-zÀ-ÿ]+|[^A-Za-zÀ-ÿ'-]+$/g,'');return w?w.charAt(0).toUpperCase()+w.slice(1):'Guest';}
