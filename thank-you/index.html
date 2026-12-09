@@ -352,10 +352,14 @@ details.cal>summary::-webkit-details-marker{display:none}
 .evening .head h2{font-family:var(--display);font-weight:700;letter-spacing:.03em;text-transform:uppercase;font-size:clamp(26px,3vw,40px);line-height:1.05;color:var(--ivory);margin:0}
 .evening .head p{max-width:40em;color:rgba(237,230,211,.85);margin:0}
 .evening .head a{color:var(--ivory)}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px;margin-top:clamp(22px,3vw,36px)}
-.gallery a{display:block;aspect-ratio:4/5;overflow:hidden;background:var(--forest)}
-.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;margin:clamp(22px,3vw,36px) -5px 0}
+.gallery a{display:block;box-sizing:border-box;aspect-ratio:3/2;padding:5px}
+.gallery a.tall{grid-row:span 2;aspect-ratio:3/4}
+.gallery a span{display:block;width:100%;height:100%;overflow:hidden;background:var(--forest)}
+.gallery img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .gallery a:hover img{transform:scale(1.04)}
+@media (max-width:640px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:-3px}.gallery a{padding:3px}}
+@media (prefers-reduced-motion:reduce){.gallery a:hover img{transform:none}}
 .updates{max-width:720px;margin:clamp(26px,3.5vw,44px) auto 0;border-top:1px solid rgba(200,172,108,.35);padding-top:clamp(18px,2.4vw,28px)}
 .updates .caps{color:#C9B079}
 .timeline{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
@@ -529,13 +533,41 @@ details.cal>summary::-webkit-details-marker{display:none}
 </section>
 <script>
 (function(){
-  /* Pictures from the evening: put the JPEGs in img/evening/ and list them here, newest first. */
+  /* Pictures from the evening (3 Dec 2026, Naderi Photography). Each entry is img/evening/NN.jpg (full size, opens on click)
+     with its tile in img/evening/t/NN.jpg (720x480, or 720x960 with tall:1). The order here is the order on the page;
+     keep the total of tiles (tall counts as two) a multiple of six so the grid closes in both 3 and 2 columns. */
   var EVENING_PHOTOS=[
-    /* {src:'../img/evening/01.jpg',alt:'Guests at MOB-ART studio'} */
+    {n:'01',alt:'A diamond necklace on display beside the Éternelle Collection card'},
+    {n:'02',alt:'Kuntal at the launch evening',tall:1},
+    {n:'03',alt:'Guests around the jewellery table at MOB-ART studio'},
+    {n:'04',alt:'Diamond rings being chosen from a tray'},
+    {n:'05',alt:'A guest is shown a tray of diamond rings'},
+    {n:'06',alt:'Kuntal laughing with two guests beside diamond necklaces'},
+    {n:'07',alt:'A diamond necklace on its stand, a guest’s hand beside it'},
+    {n:'08',alt:'A guest trying on diamond rings'},
+    {n:'09',alt:'A guest wearing a diamond necklace and earrings'},
+    {n:'10',alt:'A guest in diamond earrings looking at rings',tall:1},
+    {n:'11',alt:'Kuntal holding a mirror for a guest'},
+    {n:'12',alt:'Diamond rings on display'},
+    {n:'13',alt:'A guest trying on a ring among the collections'},
+    {n:'14',alt:'Guests looking over trays of rings'},
+    {n:'15',alt:'Kuntal behind a display of necklaces and earrings from the Éternelle Collection'},
+    {n:'16',alt:'Two guests beside trays of jewellery'},
+    {n:'17',alt:'A diamond ring resting on a necklace stand'},
+    {n:'18',alt:'Diamond rings worn in conversation with guests'},
+    {n:'19',alt:'The harpist at the launch evening'},
+    {n:'20',alt:'Two guests raising a glass beside the Stack Collection',tall:1},
+    {n:'21',alt:'A guest choosing from the trays, a diamond necklace in the foreground'},
+    {n:'22',alt:'Kuntal with two guests behind the display'},
+    {n:'23',alt:'A couple trying on a ring and a bangle'},
+    {n:'24',alt:'Guests in conversation beside a tray of jewellery'},
+    {n:'25',alt:'Guests being shown the trays of rings'},
+    {n:'26',alt:'Two guests holding up a diamond ring'},
+    {n:'27',alt:'MOB-ART studio from the street on the evening of the launch'}
   ];
   if(!EVENING_PHOTOS.length)return;
-  var g=document.getElementById('gallery'),h='';
-  EVENING_PHOTOS.forEach(function(p){h+='<a href="'+p.src+'" target="_blank" rel="noopener"><img src="'+p.src+'" alt="'+(p.alt||'')+'" loading="lazy"></a>';});
+  var g=document.getElementById('gallery'),h='',d='../img/evening/';
+  EVENING_PHOTOS.forEach(function(p){h+='<a'+(p.tall?' class="tall"':'')+' href="'+d+p.n+'.jpg" target="_blank" rel="noopener"><span><img src="'+d+'t/'+p.n+'.jpg" width="720" height="'+(p.tall?960:480)+'" alt="'+(p.alt||'')+'" loading="lazy" decoding="async"></span></a>';});
   g.innerHTML=h;g.hidden=false;
   var n=document.getElementById('evening-note');if(n)n.textContent='A few moments from the evening. More will follow here and on our channels.';
 })();
