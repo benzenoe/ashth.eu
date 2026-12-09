@@ -355,6 +355,7 @@ details.cal>summary::-webkit-details-marker{display:none}
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;margin:clamp(22px,3vw,36px) -5px 0}
 .gallery a{display:block;box-sizing:border-box;aspect-ratio:3/2;padding:5px}
 .gallery a.tall{grid-row:span 2;aspect-ratio:3/4}
+.gallery a.wide{grid-column:span 2;aspect-ratio:3/1}
 .gallery a span{display:block;width:100%;height:100%;overflow:hidden;background:var(--forest)}
 .gallery img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .gallery a:hover img{transform:scale(1.04)}
@@ -534,8 +535,9 @@ details.cal>summary::-webkit-details-marker{display:none}
 <script>
 (function(){
   /* Pictures from the evening (3 Dec 2026, Naderi Photography). Each entry is img/evening/NN.jpg (full size, opens on click)
-     with its tile in img/evening/t/NN.jpg (720x480, or 720x960 with tall:1). The order here is the order on the page;
-     keep the total of tiles (tall counts as two) a multiple of six so the grid closes in both 3 and 2 columns. */
+     with its tile in img/evening/t/NN.jpg (720x480; 720x960 with tall:1, two rows; t/NNw.jpg 1440x480 with wide:1, two columns).
+     The order here is the order on the page; keep the total of tiles (tall and wide count as two) a multiple of six
+     so the grid closes in both 3 and 2 columns. */
   var EVENING_PHOTOS=[
     {n:'01',alt:'A diamond necklace on display beside the Éternelle Collection card'},
     {n:'02',alt:'Kuntal at the launch evening',tall:1},
@@ -562,12 +564,11 @@ details.cal>summary::-webkit-details-marker{display:none}
     {n:'23',alt:'A couple trying on a ring and a bangle'},
     {n:'24',alt:'Guests in conversation beside a tray of jewellery'},
     {n:'25',alt:'Guests being shown the trays of rings'},
-    {n:'26',alt:'Two guests holding up a diamond ring'},
-    {n:'27',alt:'MOB-ART studio from the street on the evening of the launch'}
+    {n:'27',alt:'MOB-ART studio from the street on the evening of the launch',wide:1}
   ];
   if(!EVENING_PHOTOS.length)return;
   var g=document.getElementById('gallery'),h='',d='../img/evening/';
-  EVENING_PHOTOS.forEach(function(p){h+='<a'+(p.tall?' class="tall"':'')+' href="'+d+p.n+'.jpg" target="_blank" rel="noopener"><span><img src="'+d+'t/'+p.n+'.jpg" width="720" height="'+(p.tall?960:480)+'" alt="'+(p.alt||'')+'" loading="lazy" decoding="async"></span></a>';});
+  EVENING_PHOTOS.forEach(function(p){h+='<a'+(p.tall?' class="tall"':p.wide?' class="wide"':'')+' href="'+d+p.n+'.jpg" target="_blank" rel="noopener"><span><img src="'+d+'t/'+p.n+(p.wide?'w':'')+'.jpg" width="'+(p.wide?1440:720)+'" height="'+(p.tall?960:480)+'" alt=""'+(p.alt||'')+'" loading="lazy" decoding="async"></span></a>';});
   g.innerHTML=h;g.hidden=false;
   var n=document.getElementById('evening-note');if(n)n.textContent='A few moments from the evening. More will follow here and on our channels.';
 })();
