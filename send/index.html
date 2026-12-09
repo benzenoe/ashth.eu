@@ -74,7 +74,7 @@ If a piece catches your eye, simply reply to this message: we would be glad to m
 
 With warm regards,
 Kuntal and Manoj</textarea>
-<div class="note"><b>Who is listed below:</b> first everyone who RSVP'd (the same list as the Thank-you tab), then, further down the page, the guests who were invited and never RSVP'd. Both lists get this same message: it reads well whether or not the guest was in the room. Each <b>Send pictures</b> button opens WhatsApp with the message for that guest — you review and press send. Guests with no phone number are shown without a button. The ticks on this tab are kept on this device only: they are not written to the Google Sheet. <b>Send from the ASHTH Luxembourg number (+352 661 860 282).</b></div>
+<div class="note"><b>Who is listed below:</b> first everyone who RSVP'd (the same list as the Thank-you tab), then, further down the page, the guests who were invited and never RSVP'd. Both lists get this same message: it reads well whether or not the guest was in the room. Each <b>Send pictures</b> button opens WhatsApp with the message for that guest — you review and press send. It is logged in the sheet, so the ticks are shared between devices (Form Responses, column Q "Pictures WhatsApp"; for the second list, Send Progress, column T "Pictures WhatsApp"). Guests with no phone number are shown without a button. <b>Send from the ASHTH Luxembourg number (+352 661 860 282).</b></div>
 </div>
 <div class="panel" id="thxPanel" hidden><b>Thank-you message — guests who RSVP'd &nbsp;<small>({first} = first name · {card} = the thank-you page, shown as the link preview · {book} = private appointment page)</small></b>
 <div class="thxcard"><img src="../img/thanks/thank-you-card.jpg" alt="Thank You Luxembourg card" width="110"><div class="t">Since 9 December the preview WhatsApp and Messages show for <b>{card}</b> (www.ashth.eu/thank-you/, which greets the guest by name and offers the appointment) is the pictures from the evening, no longer this card. To send the card itself as a picture, save it to this device and attach it in the chat before you press send.<br><a class="dl" href="../img/thanks/thank-you-card.jpg" download="ASHTH Thank You Luxembourg.jpg">Save the card image</a></div></div>
@@ -213,9 +213,15 @@ var CARD='https://www.ashth.eu/thank-you/';var BOOK='https://www.ashth.eu/appoin
 /* Pictures tab (9 Dec): the same page, opened at the gallery. The ?pictures query makes the page scroll to the
    pictures and gives the link its own WhatsApp preview (the plain /thank-you/ address was previewed with the
    Thank You card until 9 Dec, and WhatsApp keeps previews per address). The name stays in the #fragment.
-   The ticks are kept on this device only (localStorage 'ashth-pic'): the sheet script has no column for them. */
+   Since 10 Dec (sheet script v11) the ticks are logged in the sheet like the other tabs: f=pic stamps Form
+   Responses column Q "Pictures WhatsApp" (RSVP list, read back as pk), f=picb stamps Send Progress column T
+   (invited list, read back as pc). Ticks made on a device before that are uploaded once (queueUp). */
 var PICS='https://www.ashth.eu/thank-you/?pictures';
-var picDone={};try{picDone=JSON.parse(localStorage.getItem('ashth-pic')||'{}');}catch(e){}
+var picDone={},picbDone={};try{picDone=JSON.parse(localStorage.getItem('ashth-pic')||'{}');var pb0=localStorage.getItem('ashth-picb');picbDone=JSON.parse(pb0===null?(localStorage.getItem('ashth-pic')||'{}'):pb0);}catch(e){}
+var picMig={r:false,c:false},upQ=[],upT=null,picUpDone=false;try{picUpDone=localStorage.getItem('ashth-pic-up')==='1';}catch(e){}
+function picUpFinish(){if(picMig.r&&picMig.c&&!upQ.length&&!picUpDone){picUpDone=true;try{localStorage.setItem('ashth-pic-up','1');}catch(e){}}}
+/* One upload every 1.5 s; until its turn comes the tick is protected from the sheet's (still empty) answer. */
+function queueUp(c,kind){touched[kind+c.p]=Date.now()+600000;upQ.push([c,kind]);if(!upT)upT=setInterval(function(){var x=upQ.shift();if(x)pushSet(x[0],true,x[1]);if(!upQ.length){clearInterval(upT);upT=null;picUpFinish();}},1500);}
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 /* First name for the greeting: the first word, or the first word inside brackets when they hold a full name, e.g. 'Mathis Caroline Creche Mom (Caroline Bocklandt)'. */
 function firstName(n){var m=String(n).match(/\(([^)]+)\)\s*$/);var bw=m?m[1].trim().split(/\s+/):[];var src=(bw.length>1&&bw.every(function(w){return /^[A-ZÀ-Þ]/.test(w);})&&!/\b(Mum|Mom|Dad|Father|Mother|Friend|Neighbour)\b/i.test(m[1]))?m[1]:String(n);var w=(src.trim().split(/\s+/)[0]||'').replace(/^[^A-Za-zÀ-ÿ]+|[^A-Za-zÀ-ÿ'-]+$/g,'');return w?w.charAt(0).toUpperCase()+w.slice(1):'Guest';}
@@ -228,7 +234,6 @@ async function apiTok(pass){
 }
 function digits(c){return c.p.replace(/\D/g,'');}
 function pushSet(c,sent,kind){
-  if(kind==='pic'||kind==='picb')return; /* Pictures ticks stay on this device: nothing is sent to the sheet script */
   touched[(kind||'')+c.p]=Date.now();
   if(!TOK)return;
   var b={t:TOK,a:'set',p:digits(c),s:sent?'1':'0',n:c.n};if(kind)b.f=kind;
@@ -264,10 +269,11 @@ async function syncRem(){
   var L=await syncRsvps();
   if(!Array.isArray(L))return;
   var now=Date.now();
-  R=L.map(function(r){var g=Number(r.g)||1;return {n:String(r.n||''),f:firstName(r.n||''),p:r.p?'+'+String(r.p).replace(/\D/g,''):'',g:g,w:r.x?0:1,c:g>1?g+' guests':'1 guest',rm:String(r.rm||''),tk:('tk' in r)?String(r.tk||''):null};});
-  R.forEach(function(c){if(!c.p)return;if(!(touched['rem'+c.p]&&now-touched['rem'+c.p]<90000))remDone[c.p]=!!c.rm;if(c.tk!==null&&!(touched['thx'+c.p]&&now-touched['thx'+c.p]<90000))thxDone[c.p]=!!c.tk;});
+  R=L.map(function(r){var g=Number(r.g)||1;return {n:String(r.n||''),f:firstName(r.n||''),p:r.p?'+'+String(r.p).replace(/\D/g,''):'',g:g,w:r.x?0:1,c:g>1?g+' guests':'1 guest',rm:String(r.rm||''),tk:('tk' in r)?String(r.tk||''):null,pk:('pk' in r)?String(r.pk||''):null};});
+  if(!picUpDone&&!picMig.r&&R.some(function(c){return c.pk!==null;})){picMig.r=true;R.forEach(function(c){if(c.p&&picDone[c.p]&&!c.pk)queueUp(c,'pic');});picUpFinish();}
+  R.forEach(function(c){if(!c.p)return;if(!(touched['rem'+c.p]&&now-touched['rem'+c.p]<90000))remDone[c.p]=!!c.rm;if(c.tk!==null&&!(touched['thx'+c.p]&&now-touched['thx'+c.p]<90000))thxDone[c.p]=!!c.tk;if(c.pk!==null&&!(touched['pic'+c.p]&&now-touched['pic'+c.p]<90000))picDone[c.p]=!!c.pk;});
   rsvpsLoaded=true;
-  try{localStorage.setItem('ashth-rem',JSON.stringify(remDone));localStorage.setItem('ashth-thx',JSON.stringify(thxDone));}catch(e){}
+  try{localStorage.setItem('ashth-rem',JSON.stringify(remDone));localStorage.setItem('ashth-thx',JSON.stringify(thxDone));localStorage.setItem('ashth-pic',JSON.stringify(picDone));}catch(e){}
   if(MODE==='rem'||MODE==='thx'||MODE==='pic')render();upd();
 }
 async function syncDown(){
@@ -276,6 +282,8 @@ async function syncDown(){
   var changed=false,now=Date.now();
   var byd={};
   C.forEach(function(c){byd[digits(c)]=c;});
+  /* First answer from sheet script v11 on this device: ticks made here before the sheet logged them are uploaded. */
+  var picUp=!picUpDone&&!picMig.c&&Object.keys(m).some(function(d){var r0=m[d];return r0&&typeof r0==='object'&&('pc' in r0);});
   Object.keys(m).forEach(function(d){
     var row=m[d];
     var sv=(row&&typeof row==='object')?!!row.s:!!row;
@@ -289,10 +297,13 @@ async function syncDown(){
       var rv=String(row.r||'');if((rsvp[c.p]||'')!==rv){rsvp[c.p]=rv;changed=true;}
       if(!(touched['film'+c.p]&&now-touched['film'+c.p]<90000)&&('v' in row)&&!!film[c.p]!==!!row.v){film[c.p]=!!row.v;changed=true;}
       if(!(touched['book'+c.p]&&now-touched['book'+c.p]<90000)&&('b' in row)&&!!bookDone[c.p]!==!!row.b){bookDone[c.p]=!!row.b;changed=true;}
+      if(picUp&&picbDone[c.p]&&!row.pc&&sv&&(!rv||/^no/i.test(rv)))queueUp(c,'picb');
+      if(!(touched['picb'+c.p]&&now-touched['picb'+c.p]<90000)&&('pc' in row)&&!!picbDone[c.p]!==!!row.pc){picbDone[c.p]=!!row.pc;changed=true;}
     }
     if(touched[c.p]&&now-touched[c.p]<90000)return;
     if(!!done[c.p]!==sv){done[c.p]=sv;changed=true;}
   });
+  if(picUp){picMig.c=true;picUpFinish();}
   if(changed){save();render();}else{upd();}
 }
 async function decrypt(pass){
@@ -304,14 +315,14 @@ async function decrypt(pass){
 }
 var tb=document.getElementById('tb'),tpl=document.getElementById('tpl'),q=document.getElementById('q'),prog=document.getElementById('prog');
 var done={};try{done=JSON.parse(localStorage.getItem('ashth-sent')||'{}');}catch(e){}
-function save(){try{localStorage.setItem('ashth-sent',JSON.stringify(done));localStorage.setItem('ashth-film',JSON.stringify(film));localStorage.setItem('ashth-rem',JSON.stringify(remDone));localStorage.setItem('ashth-thx',JSON.stringify(thxDone));localStorage.setItem('ashth-book',JSON.stringify(bookDone));localStorage.setItem('ashth-pic',JSON.stringify(picDone));}catch(e){}upd();}
+function save(){try{localStorage.setItem('ashth-sent',JSON.stringify(done));localStorage.setItem('ashth-film',JSON.stringify(film));localStorage.setItem('ashth-rem',JSON.stringify(remDone));localStorage.setItem('ashth-thx',JSON.stringify(thxDone));localStorage.setItem('ashth-book',JSON.stringify(bookDone));localStorage.setItem('ashth-pic',JSON.stringify(picDone));localStorage.setItem('ashth-picb',JSON.stringify(picbDone));}catch(e){}upd();}
 function filmList(){return C.filter(function(c){return done[c.p]&&!rsvp[c.p];});}
 /* Invited by WhatsApp/SMS, no RSVP; the "No" replies only when the box is ticked. */
 function bookList(){var inc=document.getElementById('inclNo').checked;return C.filter(function(c){return done[c.p]&&(!rsvp[c.p]||(inc&&/^no/i.test(rsvp[c.p])));});}
 /* Pictures tab, second list: the same people as the consultation invite, with its own "replied No" box. */
 function picInvList(){var inc=document.getElementById('inclNoPic').checked;return C.filter(function(c){return done[c.p]&&(!rsvp[c.p]||(inc&&/^no/i.test(rsvp[c.p])));});}
 function upd(){
-  if(MODE==='pic'){var P=R.filter(function(c){return c.p;}),B=picInvList();prog.textContent=(rsvpsLoaded?(P.filter(function(c){return picDone[c.p];}).length+' of '+P.length+' picture links sent (RSVP\'d)'):'Loading RSVPs…')+' · '+B.filter(function(c){return picDone[c.p];}).length+' of '+B.length+' sent (invited, no RSVP)';return;}
+  if(MODE==='pic'){var P=R.filter(function(c){return c.p;}),B=picInvList();prog.textContent=(rsvpsLoaded?(P.filter(function(c){return picDone[c.p];}).length+' of '+P.length+' picture links sent (RSVP\'d)'):'Loading RSVPs…')+' · '+B.filter(function(c){return picbDone[c.p];}).length+' of '+B.length+' sent (invited, no RSVP)';return;}
   if(MODE==='thx'){var P=R.filter(function(c){return c.p;}),B=bookList();prog.textContent=(rsvpsLoaded?(P.filter(function(c){return thxDone[c.p];}).length+' of '+P.length+' thank-yous sent (RSVP\'d)'):'Loading RSVPs…')+' · '+B.filter(function(c){return bookDone[c.p];}).length+' of '+B.length+' consultation invites sent (invited, no RSVP)';return;}
   if(MODE==='rem'){var P=R.filter(function(c){return c.p;});var ppl=R.reduce(function(a,c){return a+c.g;},0);prog.textContent=rsvpsLoaded?(P.filter(function(c){return remDone[c.p];}).length+' of '+P.length+' reminders sent (RSVP\'d, '+ppl+' people)'):'Loading RSVPs…';return;}
   if(MODE==='film'){var L=filmList();prog.textContent=L.filter(function(c){return film[c.p];}).length+' of '+L.length+' films sent (invited, no RSVP)';return;}
@@ -391,7 +402,7 @@ function render(){
     var tb3=document.getElementById('tb3');
     rowsInto(tb,R,picDone,'pic',['Send pictures on WhatsApp','Send pictures in Messages'],f);
     if(!R.length)tb.innerHTML='<tr><td colspan="5">Loading RSVPs from the sheet…</td></tr>';
-    var PL=picInvList();rowsInto(tb3,PL,picDone,'picb',['Send pictures on WhatsApp','Send pictures in Messages'],f);
+    var PL=picInvList();rowsInto(tb3,PL,picbDone,'picb',['Send pictures on WhatsApp','Send pictures in Messages'],f);
     if(!PL.length)tb3.innerHTML='<tr><td colspan="5">Loading the guest list from the sheet… (or everyone invited has RSVP\'d)</td></tr>';
     return;
   }
