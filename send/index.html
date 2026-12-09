@@ -41,9 +41,11 @@ details.howto .sub{font-size:13px;color:#566}
 #gate .err{color:#A33;font-size:14px;margin-top:8px;display:none}
 #gate label{display:flex;gap:8px;align-items:center;font-size:13px;color:#567;margin-top:10px}
 [hidden]{display:none!important}
-.modes{display:flex;gap:8px;margin:0 0 12px}.modes button{flex:1;padding:11px;font-size:14px;font-weight:600;border:1px solid var(--teal);background:#fff;color:var(--teal);border-radius:6px;cursor:pointer}.modes button.on{background:var(--teal);color:#fff}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.modes button{flex:1 1 150px;padding:11px;font-size:14px;font-weight:600;border:1px solid var(--teal);background:#fff;color:var(--teal);border-radius:6px;cursor:pointer}.modes button.on{background:var(--teal);color:#fff}
 .thxcard{display:flex;gap:14px;align-items:flex-start;margin:0 0 12px}
 .thxcard img{width:110px;height:auto;border:1px solid #D9DED7;border-radius:6px;flex:none}
+.thxcard img.prev{width:210px}
+@media (max-width:560px){.thxcard.pic{flex-direction:column}.thxcard img.prev{width:100%;max-width:340px}}
 .thxcard .t{font-size:13px;color:#4a5a48}
 a.dl{display:inline-block;margin-top:8px;background:var(--forest);color:#fff;text-decoration:none;font-weight:600;font-size:13px;padding:7px 14px;border-radius:16px}
 h2.sec{font-size:15px;margin:18px 0 8px;color:var(--teal)}
@@ -58,14 +60,27 @@ label.incl{display:flex;gap:8px;align-items:center;font-size:13px;color:#4a5a48;
 <div class="err" id="err">That passphrase didn&rsquo;t work &mdash; please try again.</div>
 </div>
 <div id="app" hidden>
-<div class="modes"><button type="button" id="mInv" class="on">Invitation</button><button type="button" id="mFilm">Film — no RSVP yet</button><button type="button" id="mRem">Reminder — RSVP'd</button><button type="button" id="mThx">Thank you</button></div>
-<div class="panel" id="thxPanel" hidden><b>Thank-you message — guests who RSVP'd &nbsp;<small>({first} = first name · {card} = the thank-you card page, shown as the link preview · {book} = private appointment page)</small></b>
-<div class="thxcard"><img src="../img/thanks/thank-you-card.jpg" alt="Thank You Luxembourg card" width="110"><div class="t">The card travels with the first link in the message: WhatsApp and Messages show it as the preview of <b>{card}</b> (www.ashth.eu/thank-you/, which greets the guest by name and offers the appointment). To send the card itself as a picture as well, save it to this device and attach it in the chat before you press send.<br><a class="dl" href="../img/thanks/thank-you-card.jpg" download="ASHTH Thank You Luxembourg.jpg">Save the card image</a></div></div>
+<div class="modes"><button type="button" id="mInv" class="on">Invitation</button><button type="button" id="mFilm">Film — no RSVP yet</button><button type="button" id="mRem">Reminder — RSVP'd</button><button type="button" id="mThx">Thank you</button><button type="button" id="mPic">Pictures</button></div>
+<div class="panel" id="picPanel" hidden><b>Pictures message — the link to the pictures from the evening &nbsp;<small>({first} = first name · {pictures} = the guest's link to the pictures, shown as the link preview)</small></b>
+<div class="thxcard pic"><img class="prev" src="../img/evening/og-pictures.jpg" alt="Link preview: four pictures from the launch evening" width="210"><div class="t">This is the preview WhatsApp and Messages show under the message: four pictures from the evening, with the title <b>The evening in pictures · ASHTH Luxembourg Launch</b>. The link (www.ashth.eu/thank-you/?pictures) opens the page at the pictures. A tap on any picture opens it in full, with arrows to move from one to the next and a Close button back to the page. If the preview has not appeared yet when the chat opens, wait a second or two before you press send.</div></div>
+<textarea id="tplPic" style="min-height:250px">Dear {first},
+
+The pictures from the ASHTH launch evening in Luxembourg are here: the pieces, the studio and our guests.
+{pictures}
+
+If a piece catches your eye, simply reply to this message.
+
+With warm regards,
+Kuntal and Manoj</textarea>
+<div class="note"><b>Who is listed below:</b> first everyone who RSVP'd (the same list as the Thank-you tab), then, further down the page, the guests who were invited and never RSVP'd. Both lists get this same message: it reads well whether or not the guest was in the room. Each <b>Send pictures</b> button opens WhatsApp with the message for that guest — you review and press send. Guests with no phone number are shown without a button. The ticks on this tab are kept on this device only: they are not written to the Google Sheet. <b>Send from the ASHTH Luxembourg number (+352 661 860 282).</b></div>
+</div>
+<div class="panel" id="thxPanel" hidden><b>Thank-you message — guests who RSVP'd &nbsp;<small>({first} = first name · {card} = the thank-you page, shown as the link preview · {book} = private appointment page)</small></b>
+<div class="thxcard"><img src="../img/thanks/thank-you-card.jpg" alt="Thank You Luxembourg card" width="110"><div class="t">Since 9 December the preview WhatsApp and Messages show for <b>{card}</b> (www.ashth.eu/thank-you/, which greets the guest by name and offers the appointment) is the pictures from the evening, no longer this card. To send the card itself as a picture, save it to this device and attach it in the chat before you press send.<br><a class="dl" href="../img/thanks/thank-you-card.jpg" download="ASHTH Thank You Luxembourg.jpg">Save the card image</a></div></div>
 <textarea id="tplThx">Dear {first},
 
 Thank you for being part of the ASHTH launch in Luxembourg on 3 December. Your support meant a great deal to us.
 
-The pictures from the evening will be shared here, with our films and news:
+The pictures from the evening are here, with our films and news:
 {card}
 
 Our launch privilege is yours: an extra 15% off any order over €2,500, on top of our discounted launch prices, until 31 December.
@@ -155,7 +170,7 @@ ASHTH · Mine. Not Mined.</textarea>
 <div class="panel"><b>Consultation message — invited guests who did not RSVP &nbsp;<small>({first} = first name · {book} = private appointment page)</small></b>
 <textarea id="tplBook">Dear {first},
 
-Our launch in Luxembourg on 3 December was a wonderful evening. We missed you, and the collection is still here for you. The pictures from the evening will be shared here, with our films and news:
+Our launch in Luxembourg on 3 December was a wonderful evening. We missed you, and the collection is still here for you. The pictures from the evening are here, with our films and news:
 {card}
 
 We are now offering private appointments: one hour, one to one, with the pieces in front of you, at your home, your office, our offices in Luxembourg or a quiet place you prefer. Private, and without obligation. Choose a time here, or simply reply to this message:
@@ -172,6 +187,13 @@ Kuntal and Manoj</textarea>
 </div>
 <table><thead><tr><th>#</th><th>Name</th><th>Number</th><th></th><th>Sent</th></tr></thead><tbody id="tb2"></tbody></table>
 </div>
+<div id="picBottom" hidden>
+<h2 class="sec">Invited, no RSVP — pictures</h2>
+<div class="panel"><div class="note" style="margin-top:0"><b>Who is listed below:</b> guests who were sent the WhatsApp/SMS invitation and never RSVP'd (the same list as the Film tab and the consultation invite). They get the same pictures message as above. Guests who replied No are left out unless you tick the box. The search box above filters both lists.</div>
+<label class="incl"><input type="checkbox" id="inclNoPic"> Also list the guests who replied No to the invitation</label>
+</div>
+<table><thead><tr><th>#</th><th>Name</th><th>Number</th><th></th><th>Sent</th></tr></thead><tbody id="tb3"></tbody></table>
+</div>
 </div>
 <div id="toast"></div>
 </main>
@@ -186,6 +208,12 @@ var thxDone={},bookDone={};try{thxDone=JSON.parse(localStorage.getItem('ashth-th
 var CAL='https://www.ashth.eu/ashth-luxembourg-launch.ics';var MAP='https://maps.google.com/?q=49.6135454,6.1276758';
 /* Thank-you tab (5 Dec): the card page greets the guest by name (#n=) and the appointment page pre-fills it. */
 var CARD='https://www.ashth.eu/thank-you/';var BOOK='https://www.ashth.eu/appointment/';
+/* Pictures tab (9 Dec): the same page, opened at the gallery. The ?pictures query makes the page scroll to the
+   pictures and gives the link its own WhatsApp preview (the plain /thank-you/ address was previewed with the
+   Thank You card until 9 Dec, and WhatsApp keeps previews per address). The name stays in the #fragment.
+   The ticks are kept on this device only (localStorage 'ashth-pic'): the sheet script has no column for them. */
+var PICS='https://www.ashth.eu/thank-you/?pictures';
+var picDone={};try{picDone=JSON.parse(localStorage.getItem('ashth-pic')||'{}');}catch(e){}
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 /* First name for the greeting: the first word, or the first word inside brackets when they hold a full name, e.g. 'Mathis Caroline Creche Mom (Caroline Bocklandt)'. */
 function firstName(n){var m=String(n).match(/\(([^)]+)\)\s*$/);var bw=m?m[1].trim().split(/\s+/):[];var src=(bw.length>1&&bw.every(function(w){return /^[A-ZÀ-Þ]/.test(w);})&&!/\b(Mum|Mom|Dad|Father|Mother|Friend|Neighbour)\b/i.test(m[1]))?m[1]:String(n);var w=(src.trim().split(/\s+/)[0]||'').replace(/^[^A-Za-zÀ-ÿ]+|[^A-Za-zÀ-ÿ'-]+$/g,'');return w?w.charAt(0).toUpperCase()+w.slice(1):'Guest';}
@@ -198,6 +226,7 @@ async function apiTok(pass){
 }
 function digits(c){return c.p.replace(/\D/g,'');}
 function pushSet(c,sent,kind){
+  if(kind==='pic'||kind==='picb')return; /* Pictures ticks stay on this device: nothing is sent to the sheet script */
   touched[(kind||'')+c.p]=Date.now();
   if(!TOK)return;
   var b={t:TOK,a:'set',p:digits(c),s:sent?'1':'0',n:c.n};if(kind)b.f=kind;
@@ -237,7 +266,7 @@ async function syncRem(){
   R.forEach(function(c){if(!c.p)return;if(!(touched['rem'+c.p]&&now-touched['rem'+c.p]<90000))remDone[c.p]=!!c.rm;if(c.tk!==null&&!(touched['thx'+c.p]&&now-touched['thx'+c.p]<90000))thxDone[c.p]=!!c.tk;});
   rsvpsLoaded=true;
   try{localStorage.setItem('ashth-rem',JSON.stringify(remDone));localStorage.setItem('ashth-thx',JSON.stringify(thxDone));}catch(e){}
-  if(MODE==='rem'||MODE==='thx')render();upd();
+  if(MODE==='rem'||MODE==='thx'||MODE==='pic')render();upd();
 }
 async function syncDown(){
   var m=await syncList();
@@ -273,11 +302,14 @@ async function decrypt(pass){
 }
 var tb=document.getElementById('tb'),tpl=document.getElementById('tpl'),q=document.getElementById('q'),prog=document.getElementById('prog');
 var done={};try{done=JSON.parse(localStorage.getItem('ashth-sent')||'{}');}catch(e){}
-function save(){try{localStorage.setItem('ashth-sent',JSON.stringify(done));localStorage.setItem('ashth-film',JSON.stringify(film));localStorage.setItem('ashth-rem',JSON.stringify(remDone));localStorage.setItem('ashth-thx',JSON.stringify(thxDone));localStorage.setItem('ashth-book',JSON.stringify(bookDone));}catch(e){}upd();}
+function save(){try{localStorage.setItem('ashth-sent',JSON.stringify(done));localStorage.setItem('ashth-film',JSON.stringify(film));localStorage.setItem('ashth-rem',JSON.stringify(remDone));localStorage.setItem('ashth-thx',JSON.stringify(thxDone));localStorage.setItem('ashth-book',JSON.stringify(bookDone));localStorage.setItem('ashth-pic',JSON.stringify(picDone));}catch(e){}upd();}
 function filmList(){return C.filter(function(c){return done[c.p]&&!rsvp[c.p];});}
 /* Invited by WhatsApp/SMS, no RSVP; the "No" replies only when the box is ticked. */
 function bookList(){var inc=document.getElementById('inclNo').checked;return C.filter(function(c){return done[c.p]&&(!rsvp[c.p]||(inc&&/^no/i.test(rsvp[c.p])));});}
+/* Pictures tab, second list: the same people as the consultation invite, with its own "replied No" box. */
+function picInvList(){var inc=document.getElementById('inclNoPic').checked;return C.filter(function(c){return done[c.p]&&(!rsvp[c.p]||(inc&&/^no/i.test(rsvp[c.p])));});}
 function upd(){
+  if(MODE==='pic'){var P=R.filter(function(c){return c.p;}),B=picInvList();prog.textContent=(rsvpsLoaded?(P.filter(function(c){return picDone[c.p];}).length+' of '+P.length+' picture links sent (RSVP\'d)'):'Loading RSVPs…')+' · '+B.filter(function(c){return picDone[c.p];}).length+' of '+B.length+' sent (invited, no RSVP)';return;}
   if(MODE==='thx'){var P=R.filter(function(c){return c.p;}),B=bookList();prog.textContent=(rsvpsLoaded?(P.filter(function(c){return thxDone[c.p];}).length+' of '+P.length+' thank-yous sent (RSVP\'d)'):'Loading RSVPs…')+' · '+B.filter(function(c){return bookDone[c.p];}).length+' of '+B.length+' consultation invites sent (invited, no RSVP)';return;}
   if(MODE==='rem'){var P=R.filter(function(c){return c.p;});var ppl=R.reduce(function(a,c){return a+c.g;},0);prog.textContent=rsvpsLoaded?(P.filter(function(c){return remDone[c.p];}).length+' of '+P.length+' reminders sent (RSVP\'d, '+ppl+' people)'):'Loading RSVPs…';return;}
   if(MODE==='film'){var L=filmList();prog.textContent=L.filter(function(c){return film[c.p];}).length+' of '+L.length+' films sent (invited, no RSVP)';return;}
@@ -300,7 +332,8 @@ function remMsgFor(c){
 }
 function thxMsgFor(c){var n=firstParam(c);return document.getElementById('tplThx').value.split('{first}').join(c.f).split('{card}').join(CARD+'#n='+n).split('{book}').join(BOOK+'#n='+n);}
 function bookMsgFor(c){var n=firstParam(c);return document.getElementById('tplBook').value.split('{first}').join(c.f).split('{card}').join(CARD+'#n='+n).split('{book}').join(BOOK+'#n='+n);}
-function bodyFor(c,kind){if(kind==='thx')return thxMsgFor(c);if(kind==='book')return bookMsgFor(c);return MODE==='rem'?remMsgFor(c):(MODE==='film'?filmMsgFor(c):msgFor(c));}
+function picMsgFor(c){return document.getElementById('tplPic').value.split('{first}').join(c.f).split('{pictures}').join(PICS+'#n='+firstParam(c));}
+function bodyFor(c,kind){if(kind==='pic'||kind==='picb')return picMsgFor(c);if(kind==='thx')return thxMsgFor(c);if(kind==='book')return bookMsgFor(c);return MODE==='rem'?remMsgFor(c):(MODE==='film'?filmMsgFor(c):msgFor(c));}
 function link(c,kind){
   return 'https://wa.me/'+c.p.replace(/\D/g,'')+'?text='+encodeURIComponent(bodyFor(c,kind));
 }
@@ -320,7 +353,7 @@ function toast(t){
 }
 function rowsInto(tbody,list,D,kind,lab,f){
   tbody.innerHTML='';var n=0;
-  var fromForm=(kind==='rem'||kind==='thx'); /* names from the public form are escaped */
+  var fromForm=(kind==='rem'||kind==='thx'||kind==='pic'); /* names from the public form are escaped */
   list.forEach(function(c,i){
     if(f&&c.n.toLowerCase().indexOf(f)<0&&c.p.indexOf(f)<0)return;n++;
     if(fromForm&&!c.p){var tr0=document.createElement('tr');tr0.innerHTML='<td>'+(i+1)+'</td><td class="nm">'+esc(c.n)+' <span class="cc">'+esc(c.c)+'</span></td><td>—</td><td class="cc">No phone number: email only</td><td></td>';tbody.appendChild(tr0);return;}
@@ -352,6 +385,14 @@ function rowsInto(tbody,list,D,kind,lab,f){
 function render(){
   var f=(q.value||'').toLowerCase();
   var tb2=document.getElementById('tb2');
+  if(MODE==='pic'){
+    var tb3=document.getElementById('tb3');
+    rowsInto(tb,R,picDone,'pic',['Send pictures on WhatsApp','Send pictures in Messages'],f);
+    if(!R.length)tb.innerHTML='<tr><td colspan="5">Loading RSVPs from the sheet…</td></tr>';
+    var PL=picInvList();rowsInto(tb3,PL,picDone,'picb',['Send pictures on WhatsApp','Send pictures in Messages'],f);
+    if(!PL.length)tb3.innerHTML='<tr><td colspan="5">Loading the guest list from the sheet… (or everyone invited has RSVP\'d)</td></tr>';
+    return;
+  }
   if(MODE==='thx'){
     rowsInto(tb,R,thxDone,'thx',['Send thank-you on WhatsApp','Send thank-you in Messages'],f);
     if(!R.length)tb.innerHTML='<tr><td colspan="5">Loading RSVPs from the sheet…</td></tr>';
@@ -365,10 +406,12 @@ function render(){
   if(RM&&!list.length){tb.innerHTML='<tr><td colspan="5">Loading RSVPs from the sheet…</td></tr>';}
 }
 function setMode(m){
-  MODE=m;try{localStorage.setItem('ashth-mode',m);history.replaceState(null,'',m==='film'?'#film':(m==='rem'?'#reminder':(m==='thx'?'#thanks':'#invite')));}catch(e){}
-  document.getElementById('mInv').className=m==='inv'?'on':'';document.getElementById('mFilm').className=m==='film'?'on':'';document.getElementById('mRem').className=m==='rem'?'on':'';document.getElementById('mThx').className=m==='thx'?'on':'';
+  MODE=m;try{localStorage.setItem('ashth-mode',m);history.replaceState(null,'',m==='film'?'#film':(m==='rem'?'#reminder':(m==='thx'?'#thanks':(m==='pic'?'#pictures':'#invite'))));}catch(e){}
+  document.getElementById('mInv').className=m==='inv'?'on':'';document.getElementById('mFilm').className=m==='film'?'on':'';document.getElementById('mRem').className=m==='rem'?'on':'';document.getElementById('mThx').className=m==='thx'?'on':'';document.getElementById('mPic').className=m==='pic'?'on':'';
   document.getElementById('invPanel').hidden=m!=='inv';document.getElementById('filmPanel').hidden=m!=='film';document.getElementById('remPanel').hidden=m!=='rem';
-  document.getElementById('thxPanel').hidden=m!=='thx';document.getElementById('thxBottom').hidden=m!=='thx';document.getElementById('secTop').hidden=m!=='thx';
+  document.getElementById('thxPanel').hidden=m!=='thx';document.getElementById('thxBottom').hidden=m!=='thx';
+  document.getElementById('picPanel').hidden=m!=='pic';document.getElementById('picBottom').hidden=m!=='pic';
+  var st=document.getElementById('secTop');st.hidden=(m!=='thx'&&m!=='pic');st.textContent=m==='pic'?'RSVP\'d — pictures':'RSVP\'d — thank-you';
   render();upd();
 }
 function boot(contacts,pass){
@@ -380,16 +423,18 @@ function boot(contacts,pass){
   document.getElementById('mFilm').addEventListener('click',function(){setMode('film');});
   document.getElementById('mRem').addEventListener('click',function(){setMode('rem');});
   document.getElementById('mThx').addEventListener('click',function(){setMode('thx');});
+  document.getElementById('mPic').addEventListener('click',function(){setMode('pic');});
   document.getElementById('inclNo').addEventListener('change',function(){render();upd();});
+  document.getElementById('inclNoPic').addEventListener('change',function(){render();upd();});
   document.getElementById('tplRem').addEventListener('input',function(){});
   document.getElementById('tplFilm').addEventListener('input',function(){});
-  /* The launch is over (3 Dec): the page opens on the Thank-you tab unless the link says otherwise.
-     Direct links: ashth.eu/send/#thanks, #film, #reminder, #invite. */
-  var m0='thx';
-  if(/^#film/i.test(location.hash))m0='film';else if(/^#remind/i.test(location.hash))m0='rem';else if(/^#invit/i.test(location.hash))m0='inv';else if(/^#thank/i.test(location.hash))m0='thx';
-  if(['inv','film','rem','thx'].indexOf(m0)<0)m0='thx';
+  /* The thank-yous went out after the launch (3 Dec); since 9 Dec the page opens on the Pictures tab unless
+     the link says otherwise. Direct links: ashth.eu/send/#pictures, #thanks, #film, #reminder, #invite. */
+  var m0='pic';
+  if(/^#film/i.test(location.hash))m0='film';else if(/^#remind/i.test(location.hash))m0='rem';else if(/^#invit/i.test(location.hash))m0='inv';else if(/^#thank/i.test(location.hash))m0='thx';else if(/^#pic/i.test(location.hash))m0='pic';
+  if(['inv','film','rem','thx','pic'].indexOf(m0)<0)m0='pic';
   setMode(m0);
-  window.addEventListener('hashchange',function(){if(/^#film/i.test(location.hash))setMode('film');else if(/^#remind/i.test(location.hash))setMode('rem');else if(/^#invit/i.test(location.hash))setMode('inv');else if(/^#thank/i.test(location.hash))setMode('thx');});
+  window.addEventListener('hashchange',function(){if(/^#film/i.test(location.hash))setMode('film');else if(/^#remind/i.test(location.hash))setMode('rem');else if(/^#invit/i.test(location.hash))setMode('inv');else if(/^#thank/i.test(location.hash))setMode('thx');else if(/^#pic/i.test(location.hash))setMode('pic');});
   apiTok(pass).then(function(t){TOK=t;syncDown();syncRem();setInterval(syncDown,45000);setInterval(syncRem,45000);});
 }
 async function tryUnlock(pass,remember){

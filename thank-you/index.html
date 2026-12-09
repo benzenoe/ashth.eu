@@ -3,17 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Thank You · The Evening in Pictures | ASHTH Luxembourg Launch · 3 December 2026</title>
-<meta name="description" content="Thank you, Luxembourg. To everyone who joined ASHTH at MOB-ART studio on 3 December 2026, and to everyone we missed: the pictures from the evening, an extra 15% off any order over €2,500, on top of our discounted launch prices, until 31 December 2026 as our launch privilege, and a private appointment to see the pieces.">
+<title>The Evening in Pictures | ASHTH Luxembourg Launch · 3 December 2026</title>
+<meta name="description" content="The pictures from the ASHTH launch evening at MOB-ART studio, Luxembourg, on 3 December 2026: the pieces, the studio and our guests. Also on this page: our thank-you, the launch privilege (an extra 15% off any order over €2,500, on top of our discounted launch prices, until 31 December 2026) and private appointments to see the pieces.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#CDE6CD">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.ashth.eu/thank-you/">
-<meta property="og:title" content="Thank you, Luxembourg · The evening in pictures · ASHTH">
-<meta property="og:description" content="Thank you for visiting ASHTH. See the pictures from our launch evening at MOB-ART studio. Your launch privilege: an extra 15% off any order over €2,500, on top of our discounted launch prices, until 31 December 2026. Book a private appointment at your home, your office or our offices in Luxembourg.">
-<meta property="og:image" content="https://www.ashth.eu/img/thanks/og-thanks.jpg">
+<meta property="og:title" content="The evening in pictures · ASHTH Luxembourg Launch">
+<meta property="og:description" content="The pictures from our launch evening at MOB-ART studio, Luxembourg, 3 December 2026: the pieces, the studio and our guests.">
+<meta property="og:image" content="https://www.ashth.eu/img/evening/og-pictures.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Four pictures from the ASHTH launch evening in Luxembourg: the host with a glass of champagne, rings chosen from a tray, a diamond collar necklace and heart-shaped diamond earrings">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/ashth-mark-forest.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -893,6 +895,18 @@ html.lb-open{overflow:hidden}
     if(nm){
       var hi=document.getElementById('hello');if(hi){hi.textContent='Dear '+nm+',';hi.hidden=false;}
       var bl=document.querySelectorAll('.book-link');for(var k=0;k<bl.length;k++){bl[k].setAttribute('href','../appointment/#n='+encodeURIComponent(nm));}
+    }
+  }catch(e){}
+  /* The pictures link from the send tool (…/thank-you/?pictures#n=First) opens the page at the gallery.
+     The query gives that link its own preview in WhatsApp; the name stays in the #fragment. The jump is
+     repeated once everything above has loaded, unless the visitor has already started to scroll. */
+  try{
+    if(new URLSearchParams(location.search).has('pictures')&&!/^#(pictures|photos|evening)$/i.test(location.hash)){
+      var pa=document.getElementById('pictures'),pm=false,de=document.documentElement;
+      var pgo=function(){if(pm||!pa)return;var sb=de.style.scrollBehavior;de.style.scrollBehavior='auto';pa.scrollIntoView(true);de.style.scrollBehavior=sb;};
+      ['wheel','touchstart','keydown','mousedown'].forEach(function(ev){window.addEventListener(ev,function(){pm=true;},{passive:true});});
+      pgo();
+      window.addEventListener('load',function(){pgo();setTimeout(pgo,350);});
     }
   }catch(e){}
   /* Film series: a card loads its episode into the player (and plays it); #episode-N in the URL preselects one. */

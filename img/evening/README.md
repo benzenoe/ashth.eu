@@ -32,6 +32,20 @@ one; Close, Esc, a click beside the picture, a swipe down or the browser's Back 
 the same place. The code is at the end of the same script as the array. Without JavaScript a tile opens its
 picture in the same tab.
 
+## The link preview and the pictures link (9 Dec 2026)
+
+`og-pictures.jpg` (1200×630) is the picture WhatsApp, Messages and the social networks show for
+www.ashth.eu/thank-you/. It is a collage of four gallery pictures with no guest's face in it: 02 (Kuntal), 04 (rings
+chosen from a tray), 37 (the collar necklace) and 43 (the heart earrings). Until 9 Dec the preview was the
+Thank You card (`img/thanks/og-thanks.jpg`); Eytan asked for the preview picture and text to be about the
+pictures once the thank-you messages had gone out, and did not want a separate page for it. If one of the four
+pictures leaves the gallery, rebuild the collage.
+
+The send tool's Pictures tab (www.ashth.eu/send/#pictures) sends each guest
+`https://www.ashth.eu/thank-you/?pictures#n=First`. `?pictures` makes the page open at the gallery (a short
+script next to the personal-link code) and gives the link an address WhatsApp has never previewed, so the old
+card cannot come back from its cache. The first name stays in the `#fragment`, as on every other personal link.
+
 ## The photographer's pictures: selection of 9 Dec 2026 (23 pictures)
 
 Chosen on Eytan's instruction: the nicest frames, no near-duplicates, as much jewellery as possible, and
