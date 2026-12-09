@@ -361,8 +361,29 @@ details.cal>summary::-webkit-details-marker{display:none}
 .gallery a span{display:block;width:100%;height:100%;overflow:hidden;background:var(--forest)}
 .gallery img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .gallery a:hover img{transform:scale(1.04)}
-@media (max-width:640px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:-3px}.gallery a{padding:3px}.gallery a.wide{grid-column:auto;aspect-ratio:3/2}.gallery a.wide img{object-position:left center}}
+@media (max-width:640px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:-3px}.gallery a{padding:3px}.gallery a.wide{grid-column:auto;aspect-ratio:3/2}.gallery a.wide img{object-position:left center}.gallery a.m1{grid-column:1}.gallery a.m2{grid-column:2}}
 @media (prefers-reduced-motion:reduce){.gallery a:hover img{transform:none}}
+.gallery a{cursor:zoom-in}
+html.lb-open{overflow:hidden}
+.lb{position:fixed;inset:0;z-index:200;background:#121810;color:var(--ivory);font-family:var(--sans);touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.lb[hidden]{display:none}
+.lb-stage{position:absolute;inset:68px 96px 62px;display:flex;align-items:center;justify-content:center}
+.lb-stage img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;box-shadow:0 26px 80px rgba(0,0,0,.6);opacity:0;transition:opacity .28s ease;cursor:pointer;-webkit-user-drag:none}
+.lb-stage img.on{opacity:1}
+.lb-stage::after{content:"";position:absolute;width:30px;height:30px;border:2px solid rgba(237,230,211,.22);border-top-color:rgba(237,230,211,.85);border-radius:50%;opacity:0;animation:lbspin .9s linear infinite;pointer-events:none}
+.lb.busy .lb-stage::after{opacity:1;transition:opacity .2s .35s}
+@keyframes lbspin{to{transform:rotate(360deg)}}
+.lb button{position:absolute;display:flex;align-items:center;justify-content:center;gap:10px;margin:0;padding:0;border:1px solid rgba(237,230,211,.38);border-radius:999px;background:rgba(18,24,16,.6);color:var(--ivory);font:inherit;cursor:pointer;transition:background .2s,border-color .2s}
+.lb button:hover{background:rgba(237,230,211,.14);border-color:rgba(237,230,211,.8)}
+.lb button:focus-visible{outline:2px solid #C9B079;outline-offset:3px}
+.lb button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lb .lb-x{top:14px;right:18px;height:42px;padding:0 18px 0 22px;font-size:12px;letter-spacing:.26em;text-transform:uppercase}
+.lb .lb-nav{top:50%;width:54px;height:54px;margin-top:-27px}
+.lb .lb-prev{left:20px}
+.lb .lb-next{right:20px}
+.lb-count{position:absolute;left:0;right:0;bottom:20px;margin:0;text-align:center;font-size:12px;letter-spacing:.3em;color:rgba(237,230,211,.82);pointer-events:none}
+@media (max-width:640px){.lb-stage{inset:66px 0 80px}.lb .lb-nav{top:auto;bottom:14px;margin-top:0;width:50px;height:50px}.lb .lb-prev{left:16px}.lb .lb-next{right:16px}.lb-count{bottom:30px}.lb .lb-x{top:12px;right:12px}}
+@media (prefers-reduced-motion:reduce){.lb-stage img{transition:none}.lb-stage::after{animation:none}}
 .updates{max-width:720px;margin:clamp(26px,3.5vw,44px) auto 0;border-top:1px solid rgba(200,172,108,.35);padding-top:clamp(18px,2.4vw,28px)}
 .updates .caps{color:#C9B079}
 .timeline{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
@@ -551,51 +572,142 @@ details.cal>summary::-webkit-details-marker{display:none}
     {n:'33',alt:'Kuntal beside the banner announcing the inaugural celebration',tall:1},
     {n:'06',alt:'Kuntal laughing with two guests beside diamond necklaces'},
     {n:'36',alt:'A tray of diamond earrings and pendants'},
-    {n:'07',alt:'A diamond necklace on its stand, a guest’s hand beside it'},
+    {n:'63',alt:'Kuntal welcoming guests at the door'},
     {n:'50',alt:'The Éternelle Collection table during the evening'},
     {n:'08',alt:'A guest trying on diamond rings'},
-    {n:'09',alt:'A guest wearing a diamond necklace and earrings'},
-    {n:'30',alt:'An Ashth banner of a model wearing diamond earrings, a ring and a tasselled necklace',tall:1},
+    {n:'52',alt:'Kuntal with two guests at the launch evening'},
+    {n:'10',alt:'A guest in diamond earrings looking at rings',tall:1},
     {n:'40',alt:'The Éternelle Collection laid out before the guests arrived'},
     {n:'44',alt:'Kuntal with a guest trying on a ring'},
     {n:'42',alt:'A ring set with two pear-shaped stones, one white and one green'},
-    {n:'10',alt:'A guest in diamond earrings looking at rings',tall:1},
+    {n:'30',alt:'An Ashth banner of a model wearing diamond earrings, a ring and a tasselled necklace',tall:1},
     {n:'11',alt:'Kuntal holding a mirror for a guest'},
     {n:'47',alt:'Necklaces and earrings of the Éternelle Collection'},
+    {n:'70',alt:'Two guests picking out a piece among the necklaces'},
+    {n:'73',alt:'A diamond line necklace on its stand, a three-stone ring in front of it',tall:1},
+    {n:'07',alt:'A diamond necklace on its stand, a guest’s hand beside it'},
+    {n:'62',alt:'A guest arriving at the launch evening'},
     {n:'13',alt:'A guest trying on a ring among the collections'},
-    {n:'31',alt:'The Stack Collection banner seen through the studio window',tall:1},
-    {n:'14',alt:'Guests looking over trays of rings'},
     {n:'39',alt:'Earrings and rings set with coloured stones'},
-    {n:'15',alt:'Kuntal behind a display of necklaces and earrings from the Éternelle Collection'},
+    {n:'14',alt:'Guests looking over trays of rings'},
     {n:'35',alt:'A tray of six diamond rings'},
+    {n:'31',alt:'The Stack Collection banner seen through the studio window',tall:1},
+    {n:'53',alt:'Kuntal between two guests, glasses in hand'},
+    {n:'15',alt:'Kuntal behind a display of necklaces and earrings from the Éternelle Collection'},
+    {n:'09',alt:'A guest wearing a diamond necklace and earrings'},
+    {n:'67',alt:'A guest smiling as a ring is tried on',tall:1},
+    {n:'57',alt:'A guest leaning in for a closer look at a tray of earrings'},
     {n:'16',alt:'Two guests beside trays of jewellery'},
-    {n:'48',alt:'A guest being shown a piece at the Éternelle Collection table'},
-    {n:'28',alt:'An Ashth banner in the studio window: The future of diamonds starts here',tall:1},
-    {n:'18',alt:'Diamond rings worn in conversation with guests'},
     {n:'51',alt:'Earrings set with coloured stones beside a diamond lariat necklace'},
+    {n:'34',alt:'Kuntal in the studio window beside the launch banner',tall:1},
+    {n:'48',alt:'A guest being shown a piece at the Éternelle Collection table'},
+    {n:'18',alt:'Diamond rings worn in conversation with guests'},
+    {n:'43',alt:'Heart-shaped diamond drop earrings'},
+    {n:'58',alt:'The studio full of guests around the jewellery table'},
     {n:'19',alt:'The harpist at the launch evening'},
-    {n:'20',alt:'Two guests raising a glass beside the Stack Collection',tall:1},
+    {n:'64',alt:'Kuntal among guests in front of the studio window'},
+    {n:'66',alt:'Two guests beside the Stack Collection banner',tall:1},
     {n:'41',alt:'Trays of diamond studs, rings and necklaces laid out for the evening'},
     {n:'21',alt:'A guest choosing from the trays, a diamond necklace in the foreground'},
+    {n:'60',alt:'A conversation across the trays of rings'},
+    {n:'29',alt:'The Ashth banner in the studio window: Mine. Not Mined.',tall:1},
     {n:'46',alt:'A guest looking up from the trays of rings and studs'},
-    {n:'34',alt:'Kuntal in the studio window beside the launch banner',tall:1},
     {n:'22',alt:'Kuntal with two guests behind the display'},
     {n:'38',alt:'A diamond drop necklace on its stand, rings behind it'},
-    {n:'23',alt:'A couple trying on a ring and a bangle'},
+    {n:'20',alt:'Two guests raising a glass beside the Stack Collection',tall:1},
+    {n:'56',alt:'Two guests looking closely at the necklaces'},
     {n:'49',alt:'Earrings, pendants and bangles on the Éternelle Collection table'},
+    {n:'23',alt:'A couple trying on a ring and a bangle'},
+    {n:'54',alt:'Guests gathered around the trays of rings'},
     {n:'24',alt:'Guests in conversation beside a tray of jewellery'},
+    {n:'61',alt:'Kuntal with four guests at the launch evening'},
+    {n:'28',alt:'An Ashth banner in the studio window: The future of diamonds starts here',tall:1},
+    {n:'71',alt:'Kuntal, glass in hand, laughing with guests'},
+    {n:'69',alt:'A guest being shown trays of diamond rings'},
+    {n:'65',alt:'Kuntal and guests beside the harp',tall:1},
     {n:'45',alt:'A guest tries on a ring as Kuntal looks on'},
-    {n:'29',alt:'The Ashth banner in the studio window: Mine. Not Mined.',tall:1},
     {n:'25',alt:'Guests being shown the trays of rings'},
-    {n:'43',alt:'Heart-shaped diamond drop earrings'},
-    {n:'32',alt:'A sculpture of white pebble forms on the floor of MOB-ART studio'},
-    {n:'27',alt:'MOB-ART studio from the street on the evening of the launch',wide:1}
+    {n:'59',alt:'A guest checks her phone above the trays of rings'},
+    {n:'74',alt:'A drop pendant with pear-shaped stones on its stand',tall:1},
+    {n:'55',alt:'A ring resting on a necklace stand, a guest’s glass behind it'},
+    {n:'68',alt:'Guests crowding around the jewellery table'},
+    {n:'72',alt:'A guest smiling in conversation'},
+    {n:'32',alt:'A sculpture of white pebble forms on the floor of MOB-ART studio',m:1},
+    {n:'27',alt:'MOB-ART studio from the street on the evening of the launch',wide:1,m:1},
+    {n:'75',alt:'Kuntal beside the Thank You Luxembourg banner',tall:1,m:2}
   ];
   if(!EVENING_PHOTOS.length)return;
-  var g=document.getElementById('gallery'),h='',d='../img/evening/';
-  EVENING_PHOTOS.forEach(function(p){h+='<a'+(p.tall?' class="tall"':p.wide?' class="wide"':'')+' href="'+d+p.n+'.jpg" target="_blank" rel="noopener"><span><img src="'+d+'t/'+p.n+(p.wide?'w':'')+'.jpg" width="'+(p.wide?1440:720)+'" height="'+(p.tall?960:480)+'" alt=""'+(p.alt||'')+'" loading="lazy" decoding="async"></span></a>';});
+  var g=document.getElementById('gallery'),h='',d='../img/evening/',N=EVENING_PHOTOS.length;
+  EVENING_PHOTOS.forEach(function(p,i){var c=(p.tall?' tall':'')+(p.wide?' wide':'')+(p.m?' m'+p.m:'');h+='<a'+(c?' class="'+c.slice(1)+'"':'')+' href="'+d+p.n+'.jpg" data-i="'+i+'"><span><img src="'+d+'t/'+p.n+(p.wide?'w':'')+'.jpg" width="'+(p.wide?1440:720)+'" height="'+(p.tall?960:480)+'" alt="'+(p.alt||'')+'" loading="lazy" decoding="async"></span></a>';});
   g.innerHTML=h;g.hidden=false;
   var n=document.getElementById('evening-note');if(n)n.textContent='A few moments from the evening. More will follow here and on our channels.';
+
+  /* Slideshow: a picture opens over the page, never in another tab. Arrows, swipe or a click on the
+     picture move on; Close, Esc, a click beside the picture or the browser's Back return to the page. */
+  var lb=document.createElement('div'),cur=0,pushed=false,tx=0,ty=0,multi=false;
+  lb.className='lb';lb.hidden=true;lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','The evening in pictures');
+  lb.innerHTML='<div class="lb-stage"><img alt="" decoding="async" draggable="false"></div>'+
+    '<button class="lb-x" type="button"><span>Close</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button>'+
+    '<button class="lb-nav lb-prev" type="button" aria-label="Previous picture"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11.5 2.5L5 9l6.5 6.5"/></svg></button>'+
+    '<button class="lb-nav lb-next" type="button" aria-label="Next picture"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 2.5L13 9l-6.5 6.5"/></svg></button>'+
+    '<p class="lb-count" aria-live="polite"></p>';
+  document.body.appendChild(lb);
+  var im=lb.querySelector('img'),cnt=lb.querySelector('.lb-count'),bx=lb.querySelector('.lb-x'),bp=lb.querySelector('.lb-prev'),bn=lb.querySelector('.lb-next');
+  function zoomed(){var v=window.visualViewport;return !!v&&v.scale>1.02}
+  function show(i){
+    cur=(i%N+N)%N;var p=EVENING_PHOTOS[cur];
+    im.classList.remove('on');lb.classList.add('busy');
+    im.onload=im.onerror=function(){im.classList.add('on');lb.classList.remove('busy')};
+    im.alt=p.alt||'';im.src=d+p.n+'.jpg';
+    cnt.textContent=(cur+1)+' / '+N;
+    [cur+1,cur-1].forEach(function(k){(new Image()).src=d+EVENING_PHOTOS[(k%N+N)%N].n+'.jpg'});
+  }
+  function openAt(i){
+    lb.hidden=false;document.documentElement.classList.add('lb-open');show(i);
+    if(!pushed){try{history.pushState({ashthLb:1},'');pushed=true}catch(e){}}
+    bx.focus();
+  }
+  function shut(fromBack){
+    if(lb.hidden)return;
+    lb.hidden=true;lb.classList.remove('busy');document.documentElement.classList.remove('lb-open');
+    im.onload=im.onerror=null;im.classList.remove('on');im.removeAttribute('src');
+    if(pushed){pushed=false;if(!fromBack){try{history.back()}catch(e){}}}
+    var t=g.querySelector('a[data-i="'+cur+'"]');
+    if(t){try{t.focus({preventScroll:true})}catch(e){t.focus()}}
+  }
+  g.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a[data-i]'):null;
+    if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();openAt(+a.getAttribute('data-i'));
+  });
+  lb.addEventListener('click',function(e){
+    var t=e.target;
+    if(t.closest('.lb-x'))shut();
+    else if(t.closest('.lb-prev'))show(cur-1);
+    else if(t.closest('.lb-next'))show(cur+1);
+    else if(zoomed())return;
+    else if(t===im)show(cur+1);
+    else shut();
+  });
+  document.addEventListener('keydown',function(e){
+    if(lb.hidden)return;
+    var k=e.key;
+    if(k==='Escape'||k==='Esc'){e.preventDefault();shut()}
+    else if(k==='ArrowRight'||k==='Right'){e.preventDefault();show(cur+1)}
+    else if(k==='ArrowLeft'||k==='Left'){e.preventDefault();show(cur-1)}
+    else if(k==='Home'){e.preventDefault();show(0)}
+    else if(k==='End'){e.preventDefault();show(N-1)}
+    else if(k==='Tab'){var f=[bx,bp,bn];e.preventDefault();f[(f.indexOf(document.activeElement)+(e.shiftKey?-1:1)+3)%3].focus()}
+  });
+  lb.addEventListener('touchstart',function(e){multi=e.touches.length>1;if(!multi){tx=e.touches[0].clientX;ty=e.touches[0].clientY}},{passive:true});
+  lb.addEventListener('touchmove',function(e){if(e.touches.length===1&&!zoomed())e.preventDefault()},{passive:false});
+  lb.addEventListener('touchend',function(e){
+    if(multi||zoomed()||e.touches.length)return;
+    var t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;
+    if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.3)show(cur+(dx<0?1:-1));
+    else if(dy>90&&dy>Math.abs(dx)*1.5)shut();
+  },{passive:true});
+  window.addEventListener('popstate',function(){if(!lb.hidden&&!(history.state&&history.state.ashthLb))shut(true)});
 })();
 </script>
 
