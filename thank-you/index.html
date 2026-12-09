@@ -346,6 +346,8 @@ details.cal>summary::-webkit-details-marker{display:none}
 .connect .socials a.li{background:#0A66C2;border-radius:11px}
 .connect .socials svg{width:26px;height:26px}
 .evening{padding:clamp(28px,4vw,60px) var(--gutter) 0;color:var(--ivory)}
+.evening,.evening .anchor{scroll-margin-top:96px}
+.evening .anchor{display:block;height:0}
 .evening .wrap{max-width:1000px;margin-inline:auto}
 .evening .head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
 .evening .head .caps{color:#C9B079}
@@ -359,7 +361,7 @@ details.cal>summary::-webkit-details-marker{display:none}
 .gallery a span{display:block;width:100%;height:100%;overflow:hidden;background:var(--forest)}
 .gallery img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .gallery a:hover img{transform:scale(1.04)}
-@media (max-width:640px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:-3px}.gallery a{padding:3px}}
+@media (max-width:640px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:-3px}.gallery a{padding:3px}.gallery a.wide{grid-column:auto;aspect-ratio:3/2}.gallery a.wide img{object-position:left center}}
 @media (prefers-reduced-motion:reduce){.gallery a:hover img{transform:none}}
 .updates{max-width:720px;margin:clamp(26px,3.5vw,44px) auto 0;border-top:1px solid rgba(200,172,108,.35);padding-top:clamp(18px,2.4vw,28px)}
 .updates .caps{color:#C9B079}
@@ -516,6 +518,7 @@ details.cal>summary::-webkit-details-marker{display:none}
 </section>
 
 <section class="evening" id="evening" aria-labelledby="evening-title">
+  <span class="anchor" id="pictures"></span><span class="anchor" id="photos"></span>
   <div class="wrap">
     <div class="head">
       <p class="caps">3 December 2026 · MOB-ART studio</p>
@@ -536,13 +539,13 @@ details.cal>summary::-webkit-details-marker{display:none}
 (function(){
   /* Pictures from the evening (3 Dec 2026, Naderi Photography). Each entry is img/evening/NN.jpg (full size, opens on click)
      with its tile in img/evening/t/NN.jpg (720x480; 720x960 with tall:1, two rows; t/NNw.jpg 1440x480 with wide:1, two columns).
-     The order here is the order on the page; keep the total of tiles (tall and wide count as two) a multiple of six
-     so the grid closes in both 3 and 2 columns. */
+     The order here is the order on the page. To close the grid with no gap, count a tall picture as two tiles: the total
+     must be a multiple of three with the wide one counted as two (desktop, 3 columns) and even with it counted as one
+     (phones, 2 columns, where the wide picture is an ordinary tile). */
   var EVENING_PHOTOS=[
-    {n:'01',alt:'A diamond necklace on display beside the Éternelle Collection card'},
+    {n:'04',alt:'Diamond rings being chosen from a tray'},
     {n:'02',alt:'Kuntal at the launch evening',tall:1},
     {n:'03',alt:'Guests around the jewellery table at MOB-ART studio'},
-    {n:'04',alt:'Diamond rings being chosen from a tray'},
     {n:'05',alt:'A guest is shown a tray of diamond rings'},
     {n:'06',alt:'Kuntal laughing with two guests beside diamond necklaces'},
     {n:'07',alt:'A diamond necklace on its stand, a guest’s hand beside it'},
@@ -550,12 +553,10 @@ details.cal>summary::-webkit-details-marker{display:none}
     {n:'09',alt:'A guest wearing a diamond necklace and earrings'},
     {n:'10',alt:'A guest in diamond earrings looking at rings',tall:1},
     {n:'11',alt:'Kuntal holding a mirror for a guest'},
-    {n:'12',alt:'Diamond rings on display'},
     {n:'13',alt:'A guest trying on a ring among the collections'},
     {n:'14',alt:'Guests looking over trays of rings'},
     {n:'15',alt:'Kuntal behind a display of necklaces and earrings from the Éternelle Collection'},
     {n:'16',alt:'Two guests beside trays of jewellery'},
-    {n:'17',alt:'A diamond ring resting on a necklace stand'},
     {n:'18',alt:'Diamond rings worn in conversation with guests'},
     {n:'19',alt:'The harpist at the launch evening'},
     {n:'20',alt:'Two guests raising a glass beside the Stack Collection',tall:1},
